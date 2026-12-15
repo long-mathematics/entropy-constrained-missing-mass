@@ -1,8 +1,10 @@
-# The minimax risk of missing-mass estimation under an entropy constraint
+# Minimax estimation of the missing mass under an entropy constraint
 
-[Read the paper](entropy-risk.pdf) · [LaTeX source](entropy-risk.tex) · [Verification script](check_entropy_risk.py) · [Recorded output](checks.txt)
+Submitted to [Hexagon 2612.02316](https://hexagonmath.org/2612.02316) on December 15, 2026.
 
-**Research draft · December 15, 2026.** Independent review is pending. The proof is in the manuscript. The repository's Lean build and certificate ledger cover the [original expected-mass paper](https://hexagonmath.org/2611.00732v1) only.
+[Paper](entropy-risk.pdf) · [LaTeX source](entropy-risk.tex) · [Risk checks](check_entropy_risk.py) · [Additional checks](recheck.py)
+
+The proof is in the manuscript. The Lean build and certificate ledger cover the [original expected-mass paper](https://hexagonmath.org/2611.00732v1) only.
 
 ## What changes when the entropy budget grows?
 
@@ -16,20 +18,26 @@ $$
 =\frac{W(2a)}{2}+\frac{W(2a)^2}{4}.
 $$
 
-Here $W$ is the principal Lambert function. At $a=1$ the expression recovers the unrestricted constant $0.6080367865\ldots$ of [Yi and You, Theorem 2.1](https://arxiv.org/abs/2612.09184). For fixed $h>0$, the leading risk is $h/(n\log n)$. Section 8 gives the next terms and the transition for $h$ of order $\sqrt{\log n}$.
+Here $W$ is the principal Lambert function. At $a=1$ the expression recovers the unrestricted constant $0.6080367865\ldots$ of [Yi and You, Theorem 2.1](https://arxiv.org/abs/2612.09184). For fixed $h>0$, the leading risk is $h/(n\log n)$. Section 5 gives the next terms and the transition for $h$ of order $\sqrt{\log n}$.
 
 Theorem 2 bounds the difference $G_n(h)-R_n(h)$ uniformly by $n^{-4/3+o(1)}$. This is an asymptotic upper bound. The sharp exponent and the exact finite-sample minimax rule remain undetermined here.
 
-## Reproduce the checks
+## Reproduce the paper and checks
 
-Run these commands from the repository root with Python 3, mpmath 1.3.0, and Tectonic available.
+Run from the repository root with pdfLaTeX, latexmk and Python 3.
 
 ```sh
-python3 -m pip install mpmath==1.3.0
+latexmk -cd -pdf -halt-on-error minimax/entropy-risk.tex
+python3 -m pip install mpmath==1.3.0 sympy==1.14.0
 python3 minimax/check_entropy_risk.py
-tectonic minimax/entropy-risk.tex
+python3 minimax/recheck.py
 ```
 
-The script checks 45 multinomial risks against exact enumeration, 926 gamma–Poisson factorizations and error decompositions with rational arithmetic, and 176 projected score identities at high precision. It also compares three asymptotic expansions with numerical solutions of the scalar stationarity equations. The numerical table concerns the scalar approximation. It does not compute the finite-sample minimax risk or verify the proof's uniform error estimates.
+The manuscript was submitted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The repository source is identical to the submitted `main.tex`. The PDF here was built locally from that source. Hexagon compiles its own PDF.
+
+- [Risk checks and output](checks.txt) cover 45 exact multinomial risks, 926 rational checks of the gamma–Poisson factorization and error decomposition, and 176 high-precision projected score identities. The numerical table compares asymptotic expansions to solutions of scalar stationarity equations.
+- [Additional results](additional-checks.txt) cover the symbolic fixed-budget expansion, 7,200 exact rounding checks and 20 score integrals along a nonconstant probability path. The score tests use a four-node grid and a small interval to maintain positivity.
+
+These calculations check selected identities and examples. The proofs of the uniform bounds are analytic.
 
 For the related Poissonized risk problem, see [Missing-mass extremizers and canonical Good–Turing risk](https://github.com/long-mathematics/missing-mass-good-turing).

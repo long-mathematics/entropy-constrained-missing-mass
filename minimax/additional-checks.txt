@@ -1,0 +1,3 @@
+Fixed-budget inverse series through L^(-1/2) verified symbolically
+7200 exact rounding checks including u=1
+20 observed score integration checks on a nonconstant path, max absolute residual 3.4386e-54
