@@ -1,8 +1,10 @@
 # Extremizers of the Expected Missing Mass under an Entropy Constraint
 
-The [expected missing mass paper](https://hexagonmath.org/2611.00732v1) studies how much probability can remain unseen under a Shannon entropy constraint. The [companion draft on minimax risk](minimax/) asks how accurately the sample can tell us that unseen probability.
+The [expected missing mass paper](https://hexagonmath.org/2611.00732v1) studies how much probability can remain unseen under a Shannon entropy constraint. The [companion paper on minimax risk](minimax/) asks how accurately the sample can tell us that unseen probability.
 
-**December 15, 2026 · Minimax risk.** The [draft](minimax/entropy-risk.pdf) gives the limiting risk for growing entropy budgets, a fixed-budget expansion, and a uniform bound on the excess worst-case risk of Good–Turing. [Source and reproducibility checks](minimax/README.md) are available for independent review. The Lean formalization below covers the expected-mass paper only.
+**[Minimax estimation of the missing mass under an entropy constraint](minimax/entropy-risk.pdf)** · Submitted to [Hexagon 2612.02316](https://hexagonmath.org/2612.02316) on December 15, 2026.
+
+The paper gives the limiting risk for growing entropy budgets, a fixed-budget expansion and a uniform bound on the excess worst-case risk of Good–Turing. [Source and reproducibility checks](minimax/README.md) are available. The Lean formalization below covers the expected-mass paper only.
 
 ## Expected missing mass
 
@@ -31,7 +33,7 @@ Every optimizer is eventually one-heavy, with $m_t\sim ht$ equal light atoms of 
 
 ## Repository contents
 
-- [minimax/](minimax/) — companion draft on estimation risk, source, and checks.
+- [minimax/](minimax/) — companion paper on estimation risk, source, and checks.
 
 - `missing_mass_extremizers.tex` — manuscript source.
 - `missing_mass_extremizers.pdf` — compiled manuscript.
