@@ -1,0 +1,270 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.96in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{153457}
+\definecolor{teal}{HTML}{006D68}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The minimax risk of missing-mass estimation under an entropy constraint}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} MISSING MASS \quad / \quad MINIMAX RISK}
+\fancyhead[R]{\small\sffamily\color{ink}15 DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily Research draft \quad / \quad For independent verification}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\parthead}[1]{\par{\bfseries\color{teal}#1}\enspace}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bt}{\boldsymbol}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.07}\begin{document}
+{\huge\bfseries\color{ink}The minimax risk of missing-mass\\[3pt] estimation under an entropy constraint\par}
+\vspace{3pt}
+Given $n$ independent draws from a discrete law $p$, write $N_i$ for the counts, $F_1$ for the number of singletons and $M=\sum_i p_i\ind_{\{N_i=0\}}$ for the probability of a discovery on the next draw. With Shannon entropy in nats, define
+\[
+ R_n(h)=\inf_{\widehat M}\sup_{H(p)\le h}\E_p(\widehat M-M)^2,\quad
+ G_n(h)=\sup_{H(p)\le h}\E_p(F_1/n-M)^2 .
+\]
+The alphabet may be countably infinite. Counts suffice by conditioning on them, since the remaining order is uniform. Write $L=\log n$, let $W$ denote the principal Lambert function, and define
+\[
+ \xi(u)=W(2u),\qquad \cK(u)=\frac{\xi(u)}2+\frac{\xi(u)^2}4,\quad 0\le u\le1.
+\]
+\parthead{Theorem 1.} If $h_n/L\to\alpha\in[0,\infty]$, then
+\[
+ \boxed{\lim nR_n(h_n)=\lim nG_n(h_n)=\cK(\min\{\alpha,1\}).}
+\]
+For fixed $h>0$, both $T_n=R_n(h)$ and $T_n=G_n(h)$ satisfy
+\[
+ \frac{h}{nT_n}=L+\tfrac12\log L+\tfrac32+h
+ -\frac{2h+1/3}{\sqrt L}+O_h\!\left(\frac{(\log L)^2}{L}\right).
+\]
+The proof gives a uniform approximation for all budgets, including those between these regimes. It bounds the excess worst-case mean squared error of Good--Turing by $n^{-4/3+o(1)}$. The exponent here gives an upper bound. Its sharpness remains open in this analysis.
+
+\parthead{Context.} Acharya et al.\ [1] found the leading unrestricted Good--Turing risk. Yi and You [2, Theorem 2.1] give the matching minimax constant. We use the idea of perturbing a Poisson mixture and projecting a score, as in [2]. Integrating out a distinguished intensity below gives an exact fixed-size experiment. This permits a positive fraction of mass on one atom. Long [3] studies the expected missing mass under an entropy constraint. The proof here is self-contained.
+\newpage
+\head{1\quad A uniform two-variable formula}
+Put $g(u)=-(1-u)\log(1-u)$, with $g(1)=0$, and define
+\begin{align*}
+ H_L(u,x)&=u(L-\log x)+g(u),\\
+ J(u,x)&=u(1+x)e^{-x}-u^2 e^{-2x},\\
+ V_L(h)&=\max\{J(u,x):0\le u\le1,\ (2L)^{-1}\le x\le1,\ H_L(u,x)\le h\}.
+\end{align*}
+The parameters describe a total mass $u$ in atoms of size $x/n$, and a remaining atom of mass $1-u$. The maximization permits a nonintegral nominal number $nu/x$ of small atoms.
+
+\parthead{Theorem 2.} Uniformly for $0\le h\le\infty$,
+\begin{equation}
+ V_L(h)-n^{-1/3+o(1)}\ \le\ nR_n(h)\ \le\ nG_n(h)\
+ \le\ V_L(h)+O(n^{-1}).
+\end{equation}
+Here and below a bound $n^{r+o(1)}$ permits $O_\varepsilon(n^{r+\varepsilon})$ for every $\varepsilon>0$. This is an absolute approximation. It need not give a relative error bound for vanishingly small budgets.
+
+\parthead{Risk identity.} Write $x_i=np_i$, $f(x)=(1+x)e^{-x}$, $b(x)=e^{-x}$, $A=\sum_i p_i f(x_i)$ and $B=\sum_i p_i b(x_i)$. Uniformly in $p$,
+\begin{equation}
+ n\E_p(F_1/n-M)^2=A-B^2+O(n^{-1}).
+\end{equation}
+The exact diagonal sum on the left is
+$\sum_i p_i[(1-p_i)^{n-1}+x_i(1-p_i)^n]$.
+The ordered off-diagonal terms for $i\ne j$ are
+\[
+ p_i p_j\,[n(p_i+p_j)^2-1](1-p_i-p_j)^{n-2}.
+\]
+For $0\le v\le1$ and $j=0,1,2$, replacing $(1-v)^{n-j}$ by $e^{-nv}$ costs $O((1+nv)^2e^{-nv/2}/n)$, by expanding the logarithm for $v\le1/2$ and using exponential decay otherwise. The $nv^2$ term times $(1-v)^{n-2}$ is uniformly $O(n^{-1})$. Also $\sum_i p_i^2 e^{-2x_i}=O(n^{-1})$. These estimates prove (2).
+
+\parthead{Unconstrained optimization.} For $u>0$, $J_x=u e^{-x}(2u e^{-x}-x)$, so $\max_{x\ge0}J(u,x)=J(u,\xi(u))=\cK(u)$ and $\cK'(u)=e^{-\xi(u)}$. In particular $\xi(1)<0.86$.
+\newpage
+\head{2\quad Reduction of the upper bound}
+Keep $0<x_i\le L^2$ and let $u$ be their total mass. The discarded contributions to $A,B$ are $O((1+L^2)e^{-L^2})$. If $u=0$ we are done. Under the weights $p_i/u$ on the retained atoms let $X=x_i$. By merging the other atoms,
+\[
+ \E\log X\ge L+(g(u)-h)/u=\log a .
+\]
+Set $a=0$ for $h=\infty$. We bound $Q=u\E f(X)-u^2(\E b(X))^2$. Put $\xi=\xi(u)$ and $\eta=L^{-1/4}$.
+
+\parthead{A large geometric mean.} Suppose $a>\xi+\eta$. As $\log X\le2\log L$, comparison with $\log(\xi+\eta/2)$ gives
+$\PP(X>\xi+\eta/2)\ge c\eta/\log L$ for an absolute $c>0$. Linearizing the negative square at $u e^{-\xi}=\xi/2$ gives
+\[
+ \cK(u)-Q\ \ge\
+ u\E\left[e^{-\xi}-(1+X-\xi)e^{-X}\right]
+ \ \ge\ c' u\eta^3/\log L.
+\]
+Indeed the bracket is nonnegative and is the integral of $(s-\xi)e^{-s}$ from $\xi$ to $X$. Take $v=u(1-5\log L/L)$ and $y=\max\{\xi(v),1/L\}$. Since $g(v)\le v$,
+\[
+ H_L(v,y)\le v(L+\log L+1)\le u(L-2\log L)\le h .
+\]
+Taylor's theorem at $\xi(v)$ and $\cK'\le1$ give $J(v,y)\ge\cK(u)-O(u\log L/L)$. This exceeds $Q$ for all sufficiently large $L$.
+
+\parthead{A small or moderate geometric mean.} Now $a\le\xi+\eta$. For $a\le\xi$ the same linearization gives $Q\le J(u,\xi)$. Otherwise let $c_0=2u e^{-a}\le\xi<a$. Linearize at $u e^{-a}$. It suffices to prove
+\[
+ \E \phi(X)\le\phi(a),\qquad \phi(x)=(1+x-c_0)e^{-x}.
+\]
+The tangent at $a$ in the variable $\log x$ has slope $-a(a-c_0)e^{-a}\le0$. It majorizes $\phi$ on $[c_0,1]$ since $x(x-c_0)e^{-x}$ is increasing there. To the left, $\phi(x)\le\phi(c_0)$ while the tangent rises. On $[1,L^2]$, $\phi(x)\le\phi(1)$ and $\phi(a)-\phi(1)$ is bounded below by a positive constant for large $L$ since $a\le0.9$. The tangent drops by at most $O(\eta\log L)=o(1)$ from $a$ to $L^2$, using $a-c_0\le2\eta$ and bounded $a|\log a|$. Taking expectations proves the claim.
+\newpage
+\head{3\quad Constructing the lower-bound experiment}
+\parthead{End of the upper bound.} The small or moderate case gives $Q\le J(u,y)$ with $y=\max\{a,\xi\}$ and $H_L(u,y)\le h$. If $y<1/(2L)$ then $u=\xi e^\xi/2=O(1/L)$. Replace $y$ by $1/L$ and $u$ by $v=u(1+1/(4L))$. The change of $y$ saves at least $u\log 2$ in entropy, and the increase of $u$ costs at most $(v-u)(L+\log L+1)$. At fixed $u$ the loss in $J$ is $O(u/L^2)$, while $J_u\ge1/2$ along the increase to $v$. Thus $Q\le V_L(h)$ in all cases. This proves the upper bound by (2).
+
+\parthead{Choice of parameters.} Fix a maximizing $(u,x)$ for $V_L(h)$ and write $\delta=n^{-1/3}$. We may assume $u>20\delta$, since $J\le u$. Let
+\[
+ m=\lfloor n(u-10\delta)/x\rfloor,\quad r=mx/n,\quad
+ b_*=r e^{-x},\quad d=\lceil 6L/\log L\rceil .
+\]
+In particular $m\le 2nL$. Use a mixing parameter $t$ and, given $t$, independent intensities $X_1,\ldots,X_m$ with common law $q(t)$ on
+\[
+ z_j=x(1+j/d),\qquad 0\le j\le d .
+\]
+We will ensure $q_0(t)\ge1-2\delta$ for every $t$. Here $q_0$ indexes the intensity $x$, separate from the distinguished atom introduced below.
+
+\parthead{Exact construction.} Draw independent $Y_i\mid X\sim\Pois(X_i)$ for $1\le i\le m$ and set $K=\sum_{i=1}^m Y_i$, $S=\sum_{i=1}^m X_i$. Condition the whole experiment on $K\le n$. Put $Y_0=n-K$ and draw $Z\mid Y$ from a gamma law of shape $Y_0+1$ and rate one, independently of the remaining latent variables given $Y$. Put $T=S+Z$ and
+\[
+ p=(Z,X_1,\ldots,X_m)/T .
+\]
+This construction has the law of a prior followed by a multinomial sample of size $n$. Given $t,X,Z$, the joint weight of the counts is proportional to
+\[
+ \frac{e^{-Z}Z^{Y_0}}{Y_0!}\prod_{i=1}^m\frac{e^{-X_i}X_i^{Y_i}}{Y_i!},
+ \qquad\sum_{i=0}^m Y_i=n ,
+\]
+which normalizes to precisely the multinomial likelihood. The gamma density integrates to one for each $Y_0$, so the marginal experiment on rare counts has only the stated truncation.
+\newpage
+\head{4\quad Entropy, risk and normalization}
+Except where indicated, expectations now refer to the conditioned experiment. Call a failure probability negligible if it is $O_A(n^{-A})$ for each fixed $A>0$.
+
+\parthead{Concentration.} Before conditioning, uniformly in $t$, all but a negligible probability satisfies
+\[
+ |S/n-r|\le3\delta,\qquad |K-S|\le\sqrt n L,\qquad
+ \left|n^{-1}\sum_{i=1}^m X_i\ind_{\{Y_i=0\}}-b_*\right|\le4\delta.
+\]
+For the first and third bounds use Hoeffding's inequality, since $mx^2\le n$, $X_i\in[x,2x]$ and $q_0\ge1-2\delta$. The third summand has conditional mean $X_i e^{-X_i}$ given $X_i$, a function with derivative bounded by one in absolute value. The second bound is a Poisson tail estimate. In particular $K\le n$ with probability $1$ minus a negligible quantity. After conditioning, gamma tails give $|Z-Y_0|\le 2\sqrt n L$ with the same precision. Hence on the joint good event
+\[
+ |T-n|\le3\sqrt n L,\qquad v=S/T\in[r-\delta,r+4\delta],\qquad
+ Y_0>1,\qquad |M-b_*|\le 6\delta .
+\]
+The one-sided lower bound on $v$ uses $S\ge mx$. Here $\sqrt n L=o(n\delta)$ and $r\le1-10\delta$, so the truncation removes only a negligible probability even near saturation.
+
+\parthead{Entropy and average risk.} Since $v\le u-6\delta$, uniformizing the small atoms gives
+\[
+ H(p)\le H_L(v,x)+v\log(r/v)\le H_L(u,x)\le h .
+\]
+Indeed $v\log(r/v)\le r-v\le\delta$ and for $s=u-v$,
+$g(v)-g(u)\le -s\log s$ by subadditivity of $-z\log z$. Thus $H_L(u,x)-H_L(v,x)\ge s(L+\log s-\log x)>\delta$.
+Also $\sum_i(X_i-x)=S-mx\le3n\delta$. Using $T/n=1+O(\delta)$, the bounded derivatives of $z f(z)$ and $z b(z)$ on $[0,3]$, and $n p_0\ge 5n\delta$, we obtain $A=u f(x)+O(\delta)$ and $B=u b(x)+O(\delta)$. Equation (2) integrated over the prior now gives
+\begin{equation}
+ n\E(F_1/n-M)^2=V_L(h)+O(\delta).
+\end{equation}
+Here (2) applies conditionally on $p$. The concentration estimates bound functions of $p$ under its marginal law, without conditioning the likelihood on the good event.
+\newpage
+\head{5\quad Approximating the error by a score}
+For one small atom put
+\[
+ D(z,k)=\ind_{\{k=1\}}-z\ind_{\{k=0\}}-b_*(k-z).
+\]
+The last term compensates for the random normalization $T$. We construct $q(t)$ so that its observed Poisson score approximates $\E[D(X_i,Y_i)\mid t,Y_i]$ in the one-cell experiment before truncation.
+
+\parthead{Interpolation.} For a probability vector $q$ on the grid, solve for $v_j$ by
+\begin{equation}
+ \sum_j v_j e^{-z_j}z_j^k
+ =\sum_j q_j e^{-z_j}z_j^k D(z_j,k),\qquad 0\le k\le d .
+\end{equation}
+There is a unique solution, linear in $q$, with $\sum_j|v_j|\le e^{Cd}$ for an absolute $C$. Indeed divide rows by $x^k$. The nodes are now $1+j/d$ and the right sides are bounded by $(d+4)2^d$. The sum of absolute coefficients of the $j$th Lagrange polynomial is at most $3^d d^d/(j!(d-j)!)\le(6e)^d$. This bounds the inverse transposed Vandermonde matrix. The factors $e^{z_j}\le e^2$ are harmless.
+
+Write $\sigma=\sum_j v_j$. Since $\E[D(z,Y)]=0$ for $Y\sim\Pois(z)$, division of (4) by $k!$ and summation give
+\[
+ |\sigma|\le \sum_{k>d}\frac{2^k}{k!}(e^{Cd}+k+4)
+ \le n^{-6+o(1)}.
+\]
+For the last bound use $d\log d=(6+o(1))L$ and Stirling's formula.
+
+\parthead{A path of probabilities.} Let $q(0)$ be mass $1-\delta$ at $x$ plus mass $\delta$ spread uniformly on the entire grid. Solve
+\[
+ q'(t)=v(q(t))-\sigma(q(t))q(t),\qquad
+ |t|\le w=\frac{\delta}{4(d+1)e^{C_1d}} .
+\]
+The field is polynomial and preserves the hyperplane of total mass one. Take $C_1$ large enough that its $\ell^1$ norm is at most $e^{C_1d}$ throughout the simplex. The displacement bound up to any first exit then gives $q_j(t)\ge\delta/(2(d+1))$ and $q_0(t)\ge1-2\delta$ on this whole interval. In particular $w^{-1}=n^{1/3+o(1)}$.
+\newpage
+\head{6\quad The lower bound}
+Use the density $\psi(t)=w^{-1}\cos^2(\pi t/(2w))$ on $[-w,w]$ before truncation. Define $s_t(z_j)=q_j'(t)/q_j(t)$ and $U=\sum_{i=1}^m s_t(X_i)$. Integration by parts in $t$ gives
+\[
+ \E[U\mid Y]=-\E[\psi'(t)/\psi(t)\mid Y],\qquad
+ \|\E[U\mid Y]\|_2\le(1+o(1))\pi/w.
+\]
+For each fixed $Y$, differentiate the product $\psi(t)\prod_i q_{j_i}(t)$ for each grid configuration and sum against its likelihood. Truncation uses only $Y$ and one global normalizer. The density vanishes at the endpoints and its unconditioned Fisher information is $\pi^2/w^2$.
+
+In the untruncated one-cell model let
+$R_t(k)=\E[s_t(X_i)-D(X_i,k)\mid t,Y_i=k]$.
+It has mean zero given $t$. By (4) it equals $-\sigma$ through $k=d$ and is bounded by $n^{1/3+o(1)}+k+4$ elsewhere. Hence
+$\E[R_t(Y_i)^2\mid t]\le n^{-6+2/3+o(1)}$ by the same factorial tail bound. Independence before truncation gives $\|\sum_i R_t(Y_i)\|_2=o(1)$, also after truncation by division of the second moment by $\PP(K\le n)$ in the original experiment. The posterior of $X$ given $t,Y$ is still the product of the one-cell posteriors. Thus
+\begin{equation}
+ \left\|\E\left[\sum_{i=1}^m D(X_i,Y_i)\ \middle|\ Y\right]\right\|_2
+ \le n^{1/3+o(1)} .
+\end{equation}
+
+\parthead{The large atom.} Exactly,
+\begin{align*}
+ F_1-nM={}&\sum_{i=1}^m D(X_i,Y_i)+b_*(Z-Y_0)\\
+ &+(T-n)(M-b_*)+\ind_{\{Y_0=1\}}-Z\ind_{\{Y_0=0\}} .
+\end{align*}
+The gamma posterior gives $\E[Z-Y_0\mid Y]=1$. The product term has norm $O(\sqrt n L\delta)+o(1)$ by the estimates on page 5, and the last two terms have negligible norm. Exceptional events are harmless by Cauchy--Schwarz since $\E Z^4=O(n^4)$ and $S\le2n$. By (5), $\|\E[F_1-nM\mid Y]\|_2^2\le n^{2/3+o(1)}$.
+
+The Bayes risk equals (3) divided by $n$ minus this squared norm divided by $n^2$, by orthogonal projection. Clipping to $[0,1]$ bounds the cost of the prior mass outside the entropy class by its negligible probability. This proves (1). \hfill$\square$
+\newpage
+\head{7\quad Consequences for growing entropy}
+\parthead{The limiting curve.} As $x\le1$, every feasible $u$ satisfies $u\le h/L$. Hence $V_L(h)\le\cK(\min\{1,h/L\})$. If $h_n/L\to\alpha>0$, every fixed $0<u<\min\{1,\alpha\}$ with $x=\xi(u)$ is eventually feasible. Taking the supremum and using continuity proves the first assertion of Theorem 1. At $\alpha=0$ the upper bound alone suffices.
+
+\parthead{First correction in the interior.} Suppose $h_n=\alpha L+\beta+o(1)$ with $0<\alpha<1$. Write $z=\xi(\alpha)$ and $T_n$ for either risk. Then
+\begin{equation}
+ nT_n=\cK(\alpha)+\frac{e^{-z}}{L}\big[\beta+\alpha\log z-g(\alpha)\big]+o(L^{-1}).
+\end{equation}
+Indeed a maximizing pair has $u\to\alpha$ by strict increase of $\cK$, and $x\to z$ by the unique maximum of $J(\alpha,\cdot)$ on $[0,1]$. Feasibility then gives $L(u-\alpha)\le\beta+\alpha\log z-g(\alpha)+o(1)$. Using $J\le\cK(u)$ gives the upper estimate. At $x=z$, the equation $H_L(u,z)=h_n$ has a root near $\alpha$ by continuity and local strict increase, with equality in that expansion. Since $J_u(\alpha,z)=e^{-z}$, this gives the lower estimate.
+
+\parthead{Saturation.} For $h_n=L+\beta+o(1)$ the same formula holds with $\alpha=1$ and the bracket replaced by $\min\{0,\beta+\log\xi(1)\}$. The upper estimate uses continuity of $g$ at one. For the lower estimate fix $x=\xi(1)$ and choose $u=1+(\min\{0,\beta+\log x\}-\varepsilon)/L$, then let $\varepsilon\downarrow0$. In particular if $h\ge L-\log\xi(1)$, the pair $(1,\xi(1))$ is feasible and
+\[
+ V_L(h)=\cK(1)=0.608036786522882\ldots .
+\]
+Theorem 2 gives this constant to absolute error $n^{-1/3+o(1)}$ in $nR_n(\infty)$. The argument produces an asymptotic bound with no practical finite-$n$ constant. It does not infer the exact finite-sample minimax estimator.
+\newpage
+\head{8\quad The square-root transition}
+Let $h_0\le h\le C\sqrt L$ with fixed $h_0,C>0$. Write $c=h/\sqrt L$ and $z=c+\sqrt{1+c^2}$. For either risk we obtain, uniformly,
+\begin{align*}
+ \frac h{nT_n}={}&L+h+\tfrac12\log L+
+ 1-\log z+\tfrac12 z^2-2cz+c^2+o(1).
+\end{align*}
+To see this, for each admissible $x$ maximize in $u$. We have $u\le h/L$, and $J$ and $H_L$ are strictly increasing in $u$ on that range for large $L$. Thus $H_L(u,x)=h$ and $u=(h/L)(1+O(\log L/L))$. Along this constraint the derivative of $J$ in $x$ has the sign of
+\[
+ 1+x-2u e^{-x}-x(x-2u e^{-x})[L-\log x+g'(u)] .
+\]
+This is positive at $1/(2L)$ and negative at 1. At an interior maximum it vanishes, so $x>2u e^{-x}$ and $x(x-2u e^{-x})=O(1/L)$. Thus $x=O(1/\sqrt L)$, and substitution gives $\sqrt L x=z+o(1)$ by the positive root of $z(z-2c)=1$. Expanding
+\[
+ \frac hJ=\frac{L-\log x+g(u)/u}{(1+x)e^{-x}-u e^{-2x}}
+\]
+now gives the stated formula. In detail, the reciprocal denominator is
+$1+u+x^2/2-2ux+u^2+O_C(L^{-3/2})$ and $g(u)/u=1+O(u)$. The error from (1) in $h/(nT_n)$ is at most $O(L^2/h)n^{-1/3+o(1)}$.
+
+\parthead{Fixed $h$.} In this case the derivative equation gives $x=L^{-1/2}+O_h(L^{-1})$. Write $x=L^{-1/2}+k/L$ with $k=O_h(1)$. Then
+\begin{align*}
+ \frac{uL}h&=1-\frac{1+\frac12\log L}{L}+\frac{k}{L^{3/2}}
+ +O_h((\log L)^2/L^2),\\
+ \frac Ju&=1-\frac{1/2+h}{L}+
+ \frac{1/3-k+2h}{L^{3/2}}+O_h(\log L/L^2).
+\end{align*}
+Multiplying cancels $k$. Inverting gives the fixed-$h$ expansion in Theorem 1. The leading small-atom size is $1/(n\sqrt L)$, compared with $1/(nL)$ for the expected-mass problem [3]. \hfill$\square$
+\newpage
+\head{9\quad What the prior accomplishes}
+The upper bound comes from replacing the spectrum of small probabilities by one representative size. This reduction does not by itself yield the lower bound. If the tiny probabilities were all known, the observed labels would determine their contribution to the missing mass exactly. The prior gives a small probability of perturbing each intensity, with a common parameter that is unknown to the statistician.
+
+The resulting score almost reproduces the predictable part of the Good--Turing error. The moment equations match counts from zero through $d$. The factorial decay of a bounded-mean Poisson law controls the rest, whereas the interpolation cost grows only exponentially in $d$. At the chosen perturbation size, the prior's information cost divided by $n$ and the shift in the candidate risk both have order at most $n^{-1/3+o(1)}$.
+
+The distinguished atom has two roles. Its count enforces the exact sample size, and the conditional gamma law gives a posterior mean correction of one. Dropping the normalization before estimating its contribution would leave an error of order $\sqrt n$ in the count-scale identity on page 7 for a positive limiting small-atom mass. The correction in $D$ removes this term.
+
+\parthead{Scope.} The upper bound and lower bound concern worst-case squared error. They do not imply pointwise optimality. The rate of the difference $G_n(h)-R_n(h)$, a possible improvement of the uniform error exponent, and relative precision for very small $h$ remain questions. The accompanying script checks the risk identity and the interpolation algebra on examples, and tests the asymptotic expansions numerically. These checks are separate from the proof.
+
+\parthead{References.}
+\begin{enumerate}\raggedright
+\item J. Acharya, Y. Bao, Y. Kang and Z. Sun. \emph{Improved bounds for minimax risk of estimating missing mass}. IEEE International Symposium on Information Theory (2018), 326--330.
+\href{https://doi.org/10.1109/ISIT.2018.8437620}{doi:10.1109/ISIT.2018.8437620}.
+\item J. Yi and L. You. \emph{Minimax Missing-Mass Estimation Beyond Uniformity}. \href{https://arxiv.org/abs/2612.09184}{arXiv:2612.09184v1} (5 December 2026). See Theorem 2.1 and the Poisson mixture argument in the supplement.
+\item C. D. Long. \emph{Extremizers of the expected missing mass under an entropy constraint}. \href{https://hexagonmath.org/2611.00732v1}{Hexagon 2611.00732v1} (20 November 2026).
+\end{enumerate}
+\end{document}

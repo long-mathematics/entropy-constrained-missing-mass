@@ -1,13 +1,19 @@
 # Extremizers of the Expected Missing Mass under an Entropy Constraint
 
-Research repository for the manuscript by Christopher D. Long.
+The [expected missing mass paper](https://hexagonmath.org/2611.00732v1) studies how much probability can remain unseen under a Shannon entropy constraint. The [companion draft on minimax risk](minimax/) asks how accurately the sample can tell us that unseen probability.
+
+**December 15, 2026 · Minimax risk.** The [draft](minimax/entropy-risk.pdf) gives the limiting risk for growing entropy budgets, a fixed-budget expansion, and a uniform bound on the excess worst-case risk of Good–Turing. [Source and reproducibility checks](minimax/README.md) are available for independent review. The Lean formalization below covers the expected-mass paper only.
+
+## Expected missing mass
+
+Original manuscript by Christopher D. Long.
 
 - [LaTeX source](missing_mass_extremizers.tex)
 - [Compiled PDF](missing_mass_extremizers.pdf)
 - [Exact certificate script](scripts/missing_mass_extremizers_certificates.py)
 - [Certificate output](scripts/missing_mass_extremizers_certificates.out)
 
-## Abstract
+### Abstract
 
 For a discrete probability distribution $p=(p_i)$, the expected mass of symbols absent from $t$ independent samples is
 
@@ -24,6 +30,8 @@ $$
 Every optimizer is eventually one-heavy, with $m_t\sim ht$ equal light atoms of size $q_t\sim1/(t\log t)$. The two-size proof combines a three-coordinate entropy-curvature estimate with a finite coefficient comparison. Crossing theorems describe the winning intervals of the candidate distributions, and the classification gives exact extrema for singleton counts, discovery increments, and expected coverage.
 
 ## Repository contents
+
+- [minimax/](minimax/) — companion draft on estimation risk, source, and checks.
 
 - `missing_mass_extremizers.tex` — manuscript source.
 - `missing_mass_extremizers.pdf` — compiled manuscript.
@@ -55,7 +63,7 @@ The manuscript can be compiled with a standard LaTeX installation, for example
 latexmk -pdf missing_mass_extremizers.tex
 ```
 
-## Lean formalization
+## Lean formalization of the expected-mass paper
 
 All **18 named results** and their proof-critical dependencies are formalized in
 `EntropyConstrainedMissingMass/`. The final audit covers 152 ledger obligations,
