@@ -25,31 +25,11 @@ If `missing_mass_extremizers.pdf` is present, it is the compiled preprint and is
 
 ## LaTeX conventions
 
-- Preserve notation. Apply Hexagon style to papers prepared for Hexagon. Otherwise preserve the existing document style.
+- Preserve the existing document style and notation.
 - Do not introduce unnecessary packages or macros.
 - Keep existing labels stable whenever possible.
 - Resolve broken references and citations caused by edits.
 - The bibliography is contained directly in the TeX source; there is currently no external `.bib` file.
-
-## Hexagon style
-
-Use **Hexagon style** for all new and revised papers prepared for Hexagon. This is the Frankl manuscript style with **one-inch margins on all four sides**.
-
-```latex
-\documentclass[11pt,letterpaper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
-\usepackage[margin=1in]{geometry}
-\usepackage{xcolor}
-\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
-\setlength{\emergencystretch}{2em}
-\raggedbottom
-```
-
-- Use the standard centered title, author names and a date in day–month–year order with the month spelled out. Follow `\maketitle` with the abstract. Match PDF metadata to the title and authors.
-- Use numbered sections. Share one consecutive counter across theorems, propositions, lemmas and corollaries. Number equations separately and continuously throughout the paper.
-- Use numbered citations and a compact `\small\raggedright` bibliography with verified links.
-- Preserve authorship, manuscript dates, mathematical content and citation keys during formatting. Compile to completion, check references, citations and overfull boxes, and inspect the rendered pages.
 
 ## Verification
 
