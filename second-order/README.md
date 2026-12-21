@@ -17,7 +17,7 @@ $$
 
 Thus $n^{4/3}(G_n-R_n)$ tends to $0.897437313468\ldots$. The correction uses only the counts of singletons and doubletons. Its upper bound is uniform over laws. The lower bound hides a diffuse component among the singletons of an otherwise uniform population.
 
-The sharp third coefficient and convergence of $D_n$ remain open. The [entropy-constrained paper](../minimax/) gives the earlier uniform bound over entropy budgets.
+This paper leaves convergence of $D_n$ and the sharp third coefficient open. The [Paper II research draft](../third-order/) gives a proposed proof of convergence and a variational formula for the limit. The [entropy-constrained paper](../minimax/) gives the earlier uniform bound over entropy budgets.
 
 ## Reproduction
 

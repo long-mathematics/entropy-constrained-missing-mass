@@ -1,0 +1,1384 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor}
+\raggedbottom
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\emergencystretch=2em
+\setlength{\parskip}{3pt}
+
+\title{Third-order minimax risk for missing mass\\and a Gaussian boundary problem}
+\author{Christopher D. Long}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the first variation of the Gaussian-smoothed half-line
+Airy energy and identify the same coefficient for a Poisson budget.
+For unrestricted fixed samples we give a variational formula for
+the coefficient of $n^{-3/2}$. The upper problem retains a Gaussian
+sequence of occupancy contrasts. We approximate it by finite lists
+of contamination laws and analyze their entire profile likelihoods.
+A contrast involving counts two through four strictly lowers the
+scalar upper endpoint. A perturbation preserving the efficient scalar marginal
+strictly improves the lower endpoint.
+\end{abstract}
+\noindent\textit{Research draft.} This revision corrects the translated Gaussian kernel in
+Section 6. The accompanying audit gives sharper numerical bounds.
+The profile matching proof awaits external review.
+\section{Results}
+Write $\phi$ for the standard normal density, $\phi_h$ for its
+rescaling to standard deviation $h$, and $I(f)=\int f'^2/f$.
+Let $a=2.338107410459767\ldots$ be the smallest positive number with
+$\Ai(-a)=0$ and $C(c)=a(4c^2)^{1/3}$. In particular
+\[
+ C(1)=-2^{2/3}\operatorname{AiryAiZero}(1)=3.7115141629784769\ldots
+\]
+where the indexed zero itself is negative. Equivalently
+$C(1)=(3j)^{2/3}$ where $j$ is the first positive zero of
+$J_{-1/3}+J_{1/3}$ by the Airy--Bessel identity.
+For positive, locally finite measures $\mu$ on $[0,\infty)$ define
+\[
+ Q=\sqrt{\phi*\mu},\qquad
+ \beta=\sup_\mu\left\{2Q(0)-\int_\R(Q'-\1_{(0,\infty)})^2\right\}.
+ \tag{1}
+\]
+Require polynomial growth, a nonzero measure and finite displayed
+integral. There is no probability normalization in (1).
+
+\begin{theorem}\label{gauss}
+The maximum in (1) is attained uniquely, and $3.34229<\beta<3.55247$.
+For fixed $c>0$ and $L\ge h^{-1}$ (also for infinite $L$),
+\[
+ \inf_{\nu\in\mathcal P([0,L])}
+ \left\{\int s\,d\nu+c^2 I(\phi_h*\nu)\right\}
+ =C(c)-\beta h+o(h),\qquad h\downarrow0 .
+\]
+The lower cutoff on $L$ can be replaced by any fixed positive
+multiple of $h^{-1}$.
+\end{theorem}
+
+\begin{theorem}\label{occ}
+For independent Poisson counts of means $z_i$ with undisclosed
+total $\sum z_i\le m$, the minimax squared error for estimating
+$\sum z_i\1_{Y_i=0}$ is
+\[
+ m-C(1)m^{2/3}+\beta\sqrt m+o(\sqrt m).
+\]
+For $n$ independent draws from an arbitrary countable distribution
+$p$, let $R_n$ be minimax squared error for $M=\sum p_i\1_{Y_i=0}$.
+Write $x=W(2)$, $b=e^{-x}=x/2$, $d=3b-1$, $K=b+b^2$, $c=bd$,
+and $D_n=n^{3/2}(R_n-K/n+C(c)n^{-4/3})$. Then
+\[
+ \lim_{n\to\infty}D_n=D,\qquad
+ \sigma_-\beta<D<\sigma_+\beta,
+ \quad \sigma_-=0.602054772207\ldots,\quad
+ \sigma_+=0.632072902500\ldots .
+\]
+
+In particular $2.01224<D<2.24543$.
+\end{theorem}
+Here $F_j$ denotes the number of cells of count $j$ and the alphabet
+is countable. Theorem~\ref{match} specifies $D$ by two equivalent
+optimizations. The first two terms are from [1]. The scalar
+coefficient is universal after noise normalization in the first
+two experiments. The fixed-sample comparison uses additional
+information about the distribution. We make no assertion about
+higher terms or a convergent series.
+\section{The half-line problem}
+Write $B(Q)$ for the objective in (1). The trace is controlled by
+the negative half-line. Indeed $Q(-t)\le Q(0)e^{-t^2/4}$ for $t>0$.
+The chord bound at $t=2$ gives coercivity in $Q(0)$ and hence a
+uniform bound on the squared integral for a maximizing sequence.
+It follows that $Q(y)\le C(1+y)$ for $y\ge0$. This bounds the
+measures on unit intervals by $C(1+y)^2$ by positivity of the
+kernel. Vague subsequences therefore give local smooth convergence
+of convolutions. A zero limit would contradict bounded energy on
+arbitrarily long intervals (use the fundamental theorem of calculus
+and Cauchy--Schwarz). Lower semicontinuity proves attainment.
+
+Each admissible $Q$ satisfies $Q(y)=y+o(\sqrt y)$ at positive
+infinity by integrating $Q'-1$ from a large fixed point. Also
+\[
+ B(Q)=\lim_{T\to\infty}\left[2Q(T)-T-\int_{-\infty}^T Q'^2\right].
+ \tag{2}
+\]
+For mixtures of two measures the endpoint term differs from the
+mixture of the endpoint terms by $o(1)$ since the two $Q$'s differ by
+$o(\sqrt T)$. The energy is convex in $Q^2$ by Cauchy--Schwarz,
+strict on some compact interval unless the log derivatives agree.
+The mixture has finite defect by (2) and the same convexity.
+Proportionality forces equality by the common slope at infinity.
+Gaussian convolution is injective on polynomially growing measures
+by Fourier transformation and local division. This proves uniqueness.
+
+For completeness the optimizer is atomic. Varying by an added atom at
+$t\ge0$ gives derivative
+\[
+ P(t)=\int \phi(y-t)Q''(y)/Q(y)\,dy\le0
+\]
+with equality on the support by varying restrictions of the measure
+on compact sets in both directions. To justify differentiation, the
+ratios of the first two convolution derivatives to $Q^2$ grow at
+most polynomially. On the right use the unit interval bound and
+$Q(y)\sim y$; on the left the posterior moments of $t$ under weights
+$\phi(y-t)d\mu(t)$ decrease as $y$ decreases by exponential tilting.
+The same bounds hold uniformly for the small positive additions or
+bounded relative perturbations used here. Differentiate the energy
+in (2) and integrate by parts, with Gaussian decay of the perturbation
+at both ends. The Gaussian transform $P$ is entire and cannot vanish
+identically, by injectivity and the impossibility of an affine $Q$.
+Its zeros are isolated. The support is unbounded by the slope condition.
+Its left endpoint is zero, since translating a positive gap left by
+$r$ increases (2) by $r$.
+
+\subsection{A recovery class}
+The supremum is unchanged if $\mu(du)=g(u)^2du$ with
+$g(u)=u r(u)$, where $r$ is smooth positive and equal to one near
+zero and outside a compact interval. Here are details of the
+approximation, since truncating the positive measure outright
+would destroy the boundary condition.
+
+Put $f=Q^2$, $f_0=\phi*u_+^2$, and splice the measures by a smooth
+cutoff $\chi(u/R)$ equal to one until 1 and zero from 2 onwards,
+using $u_+^2du$ on the right. Denote the new convolution by $f_R$.
+On $[R/2,3R]$ write $\theta(y)=\chi(y/R)$. Taylor expansion of the
+cutoff inside the convolution, using the unit interval mass bound,
+gives uniformly
+\[
+ f_R=\theta f+(1-\theta)f_0+O(R),\qquad
+ f_R'=\theta f'+(1-\theta)f_0'+
+ \theta'(f-f_0+f''-f_0'')+O(1).
+\]
+The derivative formula uses $(u-y)^2\phi(y-u)=(\phi''+\phi)(y-u)$.
+Here $f-f_0=o(R^{3/2})$ uniformly,
+$\|f'-2y\|_2=o(R)$ on this annulus and slightly larger ones by
+$Q'-1\in L^2$ and $Q-y=o(\sqrt y)$. Also $\|f''\|_2=o(R^2)$:
+integrate by parts with a larger annular cutoff applied to $f'-2y$,
+using $\|f'''\|_2=O(R^{5/2})$ from the mass bound. Explicitly, for
+$w=f'-2y$ and cutoff $\eta$, $\|\eta w'\|_2^2\le
+2\|w\|_2\|w''\|_2+4\|\eta'w\|_2^2$ with norms on the larger annulus.
+Thus $\|f_R'-2y\|_2=o(R)$ and $\sqrt{f_R}=y+o(\sqrt R)$ there,
+so the squared defect on the annulus tends to zero.
+Off it on the positive axis the omitted Gaussian tails and derivatives
+are exponentially small in $R$ on the left piece and in $y$ on the
+right piece, with the unchanged limiting convolutions bounded below.
+On the negative axis use
+$4Q_R'^2\le\int(y-u)^2\phi(y-u)d\mu_R(u)$ and dominated convergence.
+This proves convergence of (1). For fixed splice radius, approximate
+the compact part weakly by smooth positive densities matching $u^2$
+near zero and beyond a larger radius, using narrow one-sided bumps
+for an atom at zero and a vanishing positive background. Uniform
+compact mass bounds, the fixed quadratic tail and the same negative
+axis estimate imply convergence of the functional.
+
+
+\section{An upper bound by localization of adverse priors}
+Put $e=m^{-1/2}$, $\delta=e^{1/3}$. In normalized units let $Z$
+be reference error, $Y$ an observable with center $v\ge0$.
+We add $H(Y)$ to the reference rule. For use below we give a
+localization argument in a form that only needs weak convergence
+on bounded intervals. Write
+\[
+ L_m(H)=\E(Z+H(Y))^2-K+C(c)\delta^2.
+\]
+For each fixed real shift $A$, use functions $H_{m,A}$ converging
+on compacts to $H_A$, with $H_A(y)=2c/(y+A)+k/(y+A)^3$
+for sufficiently large $y$ and zero for sufficiently negative $y$.
+The needed properties are as follows. For Poisson counts the third
+property applies on the zero-deficit slice after the observable
+switch described below.
+\begin{enumerate}
+\item For some positive shift,
+$L_m(H_{m,A})\le C e-\gamma(1+v)^{-4}$ uniformly, $\gamma>0$.
+\item For each fixed shift,
+$\limsup_{m,v\to\infty}L_m(H_{m,A})/e\le A$.
+\item Locally uniformly in $v$, including all nuisance parameters,
+for smooth compactly supported $p$,
+\[
+ L_m(H_{m,A}+p)\longrightarrow
+ \int[(H_A+p)^2+2c(H_A'+p')](y)\phi_\sigma(y-v)\,dy .
+\]
+The same far bound holds with $p$ up to an additive $O_p(e^{-c_0v})$
+in $L_m$, by bounded second moments and exponential tails.
+Here $c_0>0$ may depend on the model.
+\end{enumerate}
+
+Choose priors with normalized Bayes risk within $o(e)$ of minimax.
+For the count models this is legitimate by clipping to the bounded
+target range, compactness of the product of action intervals on
+countable data and the finite intersection argument for finite
+subgames (risk is continuous by domination and convex). For the
+Gaussian model use compact parameter intervals and bounded continuous
+predictors or directly work with a sequence of priors.
+By the lower bounds below the excess is at least $-O(e)$.
+For the prior law of $v$ divided by $e$, denoted by $\eta_m$, property
+1 gives $\int(1+v)^{-4}d\eta_m\le C$. Take a vague limit $\eta$
+along a subsequence attaining the upper limit $D^*$ of normalized
+excess divided by $e$. Put $f=\phi_\sigma*\eta$.
+Properties 2 and 3, splitting at a large continuity point then
+sending it to infinity, imply for every $A,p$
+\[
+ D^*\le A+\int[(H_A+p)^2+2c(H_A'+p')] f .
+ \tag{3}
+\]
+Indeed the tail of the local expression is $O((1+v)^{-4})$ by
+cancellation of the inverse-square terms, integrable for the limiting
+measure. The negative-axis Gaussian tail is harmless. The tail
+perturbation by $p$ after integration against $\eta_m$ tends uniformly
+to zero as the splitting point grows. A zero limit measure is
+impossible by varying $A$.
+
+Minimizing over compact perturbations by integration by parts and
+density in $L^2(f)$ subtracts $\int(H_A-c f'/f)^2 f$ from the
+right side at $p=0$. This integral must be finite. Set $Q=2c\sqrt f$.
+For $A=0$ this implies $Q'-Q/y\in L^2(1,\infty)$ since
+$\int_1^\infty Q^2 y^{-4}<\infty$. On the left $Q'$ is square
+integrable. Integrate $(Q/y)'=(Q'-Q/y)/y$ to obtain
+$Q/y\to l\ge0$ and $Q-ly=o(\sqrt y)$. In fact $Q'-l\in L^2$
+on the positive axis since $Q/y-l$ is the tail Hardy transform
+of $Q'-Q/y$ with $L^2$ norm at most twice the input norm
+(by Minkowski after setting $t=yu$ in the tail integral).
+On truncating the optimized expression at $T$ and then taking
+the limit, (3) becomes
+\[
+ D^*\le A+\lim_{T\to\infty}
+ \left\{\frac{Q(T)^2}{T+A}-\int_{-\infty}^T Q'^2\right\}
+ =A(1-l^2)+2lQ(0)-\int(Q'-l\1_{y>0})^2 .
+\]
+The inverse cube gives a vanishing endpoint term. Since $A$ is
+arbitrary, $l=1$. Rescale $Q(\sigma y)/\sigma$ in (1) to get
+\[
+ D^*\le \sigma\beta. \tag{4}
+\]
+It is important that negative shifts are allowed for property 2;
+the corresponding corrections are cut off on a fixed neighborhood
+of the pole. No rate in a local central limit theorem was used.
+
+\subsection{Uniform construction of the corrections}
+Let $u$ be the positive unit $L^2$ Dirichlet ground state of
+$-4c^2\partial_s^2+s$ on the half-line. It is a rescaled
+$\Ai$ with eigenvalue $C(c)$; integration against $u'$ gives
+$u'(0)=1/(2c)$. For $G=2cu'/u$,
+$G^2+2cG'=s-C(c)$ and $G\le2c/s$ since $su'-u$ first decreases
+and then increases to zero. At zero $G=2c/s+O(s)$ with analytic
+regular part; at infinity its first three orders are
+$G^{(j)}=O(s^{1/2-j})$, $0\le j\le2$, by Airy asymptotics [2].
+
+Write $z=y+A$, $s=\delta z$, $T=\delta^{-3/4}$ and take
+\[
+ H_{m,A}=\chi(s/T)\delta G(s)+k/z^3
+\]
+for $z\ge B$, smoothly cutting the whole function to zero for
+$z\le B/2$. Here $\chi$ is one up to 1 and zero from 2 onward,
+smooth with $|\chi'|\le C\sqrt{1-\chi}$, $0\le\chi\le1$.
+For any fixed $J$ choose $k$ sufficiently large and then $B$
+large. Uniformly for $z\ge B$,
+\[
+ H^2+2cH'+J H'^2\le ez-C(c)\delta^2-\gamma z^{-4}+o(e).
+ \tag{5}
+\]
+In fact the upper cutoff adds at most $O(\delta^2/T^2)=o(e)$:
+on the transition maximize
+$-(1-\chi)(s-C(c))+O(\sqrt{1-\chi}/\sqrt T)$.
+The inverse cube costs at most $-2ck/z^4+k^2/z^6$, absorbing
+the derivative penalty by
+$|H'|\le C(z^{-2}+\delta^2\1_{s\le2T})+3k/z^4$.
+The function and its first two derivatives are uniformly bounded
+and tend to zero jointly as $m,y\to\infty$; also
+$y|H'|\to0$ there since $\delta T\to0$.
+If $Y$ has mean $v+O(e)$ and uniformly exponential centered tails,
+the excluded part costs $O_A(\exp(-c_0 v))$ for large $v$ and is
+absorbed by the slack in (5). For property 1 take $A=2B$ with
+$B$ large; the excluded part costs $O(\exp(-c_0(v+B)))$ and the
+slack on $|Y-v|\le B/2$ is at least a constant times $(v+3B)^{-4}$
+in expectation. These estimates allow any fixed $J$.
+
+\subsection{Checking the experiments}
+In the Gaussian experiment observe $Y=v+\sigma Z_0$ and predict
+$-Z$ where
+$Z=(c/\sigma)Z_0+\sqrt{K-ev-c^2/\sigma^2}\,Z_1$
+for independent standard normals, $0\le v\le K/(2e)$,
+$K>2c^2/\sigma^2$. Gaussian integration by parts gives exactly
+$\E ZH=c\E H'$ and $\E Z^2=K-ev$. Thus (5) verifies the properties.
+
+For the Poisson game put $N=\sum Y_i$, $r=\sum z_i$,
+$Y=(m-N)/\sqrt m$, $v=(m-r)/\sqrt m$, and
+$Z=(\sum z_i\1_{Y_i=0}-F_1)/\sqrt m$. Here $K=c=\sigma=1$.
+Write $P=\sum z_i[1-(1+z_i)e^{-z_i}]$. Then
+$\E Z^2=1-ev-P/m$ and
+\[
+ \E ZH=\kappa\E H'+O(e),\qquad
+ \kappa=m^{-1}\sum z_i e^{-z_i},\quad
+ |1-\kappa|\le ev+C\sqrt{P/m}.
+\]
+The cell difference compares totals $N_{-i}$ and $N_{-i}+1$;
+Taylor expansion and restoration of the omitted count give this
+formula since $\sum z_i^2 e^{-z_i}=O(m)$. The error is $o(e)$
+as $v,m\to\infty$: in the remainder the second derivative tends
+to zero in probability for bounded $z_i$, and larger means are
+discarded uniformly by the exponential weights, using the first
+moment of the omitted count. Absorb $P/m$ by the derivative penalty
+and use $v\E|H'|\to0$. Poisson tails are uniformly exponential on
+this scale. On bounded $v$, $Y-v$ tends to a standard normal.
+
+On bounded $v$ one still has to exclude positive limiting $P/m$.
+Pass to a joint vague limit of the scaled prior measures on
+$(v,P/m)$; property 1 holds without modification. In (3) turn
+off the correction if $(N-F_1-2F_2)/m>r_0$ for fixed $r_0>0$.
+This estimates $P/m$ with fourth central moment $O(m^{-2})$ by
+the Poisson moments and bounded independent cell contributions.
+Outside $|P/m-r_0|\le\epsilon<r_0/2$, replacing this switch by
+its deterministic counterpart costs $O_\epsilon(m^{-1})=o(e)$
+by Cauchy--Schwarz. When off, the excess is negative by a fixed
+margin for $P/m\ge r_0/2$ and large $m$. Even in the transition
+band the same holds for sufficiently large $v,m$ depending on
+$r_0$, since the correction tends uniformly to zero in squared
+mean there. Choose thresholds avoiding the at most countably many
+atoms on each compact projection. On the remaining compact set
+the band costs at most a constant times its scaled prior mass,
+which vanishes as $\epsilon\downarrow0$ after taking the sample
+limit. Thus the contribution to (3) comes from $P/m<r_0$.
+The local integrand there differs from the Gaussian expression by
+at most $-P/m+C\sqrt{P/m}\,\E|H_A'+p'|$ as a one-sided upper
+error. Completing the square bounds the combined integrand above
+by $C_{A,p}(1+v)^{-4}$ using the derivative decay and cancellation
+in (3). This is integrable for the joint limit. Send $r_0$ down
+to zero to get (3) for the slice $P/m=0$, for every $A,p$.
+The arbitrary-shift argument rules out a zero slice.
+
+\paragraph{Fixed sample.}
+Now $m=n$. Write $\mu_p=\sum p_i\delta_{np_i}$,
+$B_0=\int e^{-z}d\mu_p$, $\ell(z)=(1-2b+z)e^{-z}$,
+$q=b-\int\ell\,d\mu_p$. Use $v=\sqrt n q$ and
+\[
+ Y=(nb-(1-2b)F_1-2F_2)/\sqrt n,\qquad Z=(F_1-nM)/\sqrt n .
+\]
+The moment and shift identities of [1] are
+\begin{align*}
+ \E Z^2&=K-q-(B_0-b)^2+O(n^{-1}),\qquad \E Y=v+O(e),\\
+ \E ZH(Y)&=\kappa\E H'(Y)+O(e),\\
+ \kappa&=B_0\left[j(1)-\int \E\Delta j(\operatorname{Pois}(z))d\mu_p\right],
+ \qquad |\kappa-c|\le C(q+|B_0-b|),
+\end{align*}
+where $j(k)=-(1-2b)\1_{k=1}-2\1_{k=2}$ and $\Delta$ is the forward
+difference. In particular $q\ge0$ since $\ell$ is maximized at $x$;
+it controls $\int\min(1,(z-x)^2)d\mu_p$. The bound for $\kappa$
+follows by subtracting an affine function of $e^{-z}$ matching the
+integrand and its derivative at $x$.
+
+For the needed refinement, take $X$ to be the first $n-1$ counts
+and $H_i=H(Y(X)+e\Delta j(X_i))$, keeping the original centering.
+The last-draw identity of [1] reads
+\[
+ \E ZH=\sqrt n\E\sum_i p_i\1_{X_i=0}
+ (H_i-\sum_k p_k H_k+p_i H_i).
+\]
+The last term is $o(e)$ when $v,n\to\infty$. Indeed the weighted
+sum $n\sum p_i^2\1_{X_i=0}$ has bounded second moment by the
+triangle inequality and $\sup_z z e^{-z/4}<\infty$, while
+$\max_i|H_i|\to0$ in probability by bounded differences.
+The Taylor remainder is likewise $o(e)$ by joint decay of $H''$.
+The two weighted sums $\sum p_i\1_{X_i=0}$ and
+$\sum p_i\Delta j(X_i)$ multiplying $H'$ have standard deviation
+$O(e)$ by resampling as in [1], with means within $O(e^2)$ of
+their Poisson versions. Replacing them costs $o(e)$ since
+$\|H'\|_2=o(1)$, and restoring the last draw costs $o(e)$ by
+decay of $H''$. Absorb the
+$B_0-b$ error by its square and $J H'^2$ and use $v\E|H'|\to0$.
+
+For bounded $v$, $\mu_p\to\delta_x$. The limiting variance of $Y$ is
+\[
+ \sigma_+^2=\mathcal V(j,j),\quad
+ \mathcal V(f,g)=\frac{\Cov(f(P),g(P))-
+ \Cov(f(P),P)\Cov(g(P),P)/x}{x},\quad P\sim\operatorname{Pois}(x).
+\]
+For clarity, Poissonize the counts independently and condition their
+sum to be $n$. For the centered sums of bounded cell functions and
+the total, divided by $\sqrt n$, the joint Gaussian limit follows by
+Taylor expansion of characteristic functions. The $z_i$ in a fixed
+neighborhood of $x$ contribute the covariance at $x$ divided by $x$;
+the remainder has variance $o(n)$ before scaling since bounded functions
+vanishing at zero have variance $O(z_i)$, and the remaining total
+mean is $o(n)$. For Fourier inversion of the total, at frequency
+$\theta\in[-\pi,\pi]$ each central cell has probabilities at zero
+and one bounded below. Its characteristic modulus is at most
+$\exp[-c_0\sin^2((\theta+O(n^{-1/2}))/2)]$ for fixed joint test
+frequencies. There are order $n$ such cells, giving an integrable
+Gaussian envelope after scaling $\theta$ by $\sqrt n$. Division by
+the central Poisson probability yields exactly the regression
+subtraction in $\mathcal V$. This proves property 3, including
+uniformity by the sequence criterion. The tails follow from bounded
+differences. We have proved all the upper bounds.
+
+\section{Lower bounds by perturbing the Airy prior}
+In a subexperiment with parameter $v$ suppose
+\begin{align*}
+ \E_v Z^2&=K-ev+O(e^2(1+v^2)),\\
+ \E_v[Z\mid\mathcal Y]&=\E_v[A S_v\mid\mathcal Y],
+ \quad \|A-c\|_2=O(e(1+v)),\quad |\partial_v A|=O(e).
+ \tag{6}
+\end{align*}
+Here $S_v$ is a complete likelihood score and $\mathcal Y$ the
+observed data. An independent nuisance prior of fixed compact range
+is allowed. Here $v$ is a local parametrization which need not
+exactly equal the upper-bound statistic's center.
+
+Take the unit Airy ground state $u$ smoothly truncated at $\log^2 m$
+over one additional unit and renormalized with negligible errors
+by exponential decay. For the recovery function $g(t)=t r(t)$
+of Section 2, use prior square root
+\[
+ p_m(v)^{1/2}=a_m\sqrt\delta\,u(\delta v)r(v/\sigma),
+\]
+where $\sigma$ is the local noise below and $a_m=1+O(\delta^3)$.
+For $F=c p_m'/p_m$, integration by parts in (6) gives
+$\E[Z\mid\mathcal Y]=-\E[F\mid\mathcal Y]+O_{L^2}(e)$
+by the derivative bound and $\int(1+v^2)(\partial_v\sqrt{p_m})^2=O(1)$.
+The prior vanishes at both ends and $\|F\|_2=O(\delta)$.
+Consequently the normalized Bayes risk equals
+\[
+ K-C(c)\delta^2-e\sigma\int_0^\infty(g'-1)^2
+ +\E\Var(F\mid\mathcal Y)+o(e). \tag{7}
+\]
+Indeed the change of $4c^2\int(\partial_v\sqrt{p_m})^2$ divided by
+$e$ tends to $\sigma\int(g'^2-1)=\sigma\int(g'-1)^2$ by
+$u'(0)=1/(2c)$ and compact perturbation. The potential change is
+$o(e)$, and the averaged risk error in (6) is $O(\delta^4)$.
+
+Assume compact-interval Bayes convergence for bounded continuous
+targets of $v$ to observing $v+\sigma N(0,1)$, possibly after a
+further limit in the nuisance range. On compact subintervals of
+$v>0$, $p_m/e\to\sigma^2g(v/\sigma)^2/(4c^2)$ and
+$F\to(2c/\sigma)g'/g$ at $v/\sigma$. Restrict the posterior loss
+to such intervals before minimizing, then expand them. The quadratic
+minimum increases to the full minimum pointwise by the three
+Gaussian moments. Thus
+\[
+ \liminf e^{-1}\E\Var(F\mid\mathcal Y)
+ \ge\sigma\int_\R\inf_{a\in\R}\int_0^\infty
+ [g'(t)-a g(t)]^2\phi(y-t)\,dt\,dy .
+\]
+With $Q^2=\phi*g_+^2$ (zero extension), the outer integrand is
+$\phi*(g_+')^2-Q'^2$ by integration by parts. Its integral to $T$
+is $T+\int_0^\infty(g'^2-1)-\int_{-\infty}^T Q'^2+o(1)$
+since the kernel has mean zero. Now $Q(T)=T+o(1)$, so (2) and
+(7) give a scaled lower limit at least $\sigma B(Q)$.
+The recovery class yields $\sigma\beta$.
+
+\paragraph{Gaussian and Poisson recovery.}
+In the Gaussian model (6) holds with $A=c$. For prior law $p$ of
+$v$ the Bayes risk is exactly $K-e\E v-c^2 I(\phi_\sigma*p)$
+by the posterior mean formula. This identity and the upper proof
+apply even without a variance constraint by using the formal loss
+$K-ev+\E(H^2+2cH')$. The integrated infimum equals the Fisher
+expression by integration by parts and $L^2$ density of compact
+smooth predictors. The upper argument uses only test functions,
+and (7) follows directly by projecting the prior score.
+Change variables $s=\delta v$, $h=\delta\sigma$ to get
+Theorem~\ref{gauss} including infinite endpoints for finite first
+moments. The recovery prior fits the specified intervals. Singular
+priors pose no issue since the upper argument uses their convolutions.
+
+For Poisson counts split $m-\sqrt m v$ equally over arbitrarily
+many labels. At fixed $m$ the target tends in squared mean to this
+total, and allocation given $N$ is ancillary. Use
+$Z=(m-\sqrt m v-N)/\sqrt m$ and $A=1-ev$.
+The local log likelihood ratio against zero is
+$v(m-N)/\sqrt m-v^2/2+o(1)$ uniformly on bounded standardized totals
+and bounded $v$. Tightness and the Poisson limit give compact Bayes
+convergence with $\sigma=1$.
+
+
+
+\section{The Gaussian profile and the sharp constant}\label{profile}
+Use the Hilbert space of cell functions with inner product
+$\E[f(P)g(P)]/x$, $P\sim{\rm Pois}(x)$. Project away constants and
+$P$, and let $X_0$ be the residual of $\1_{P>0}$. The orthogonal
+complement of these three directions consists of functions with
+$f(0)=\E f(P)=\E Pf(P)=0$. Write $F_f(z)=\sum f(k)z^k/k!$.
+Use coordinates
+\[
+ h_0(k)=j(k)+bk,\quad F_{h_0}=z(z-x)^2 G_0(z),\qquad
+ G_0(z)=\int_0^1(1-t)e^{t(z-x)}dt,
+\]
+\[
+ F_{h_j}(z)=z^{j+1}(z-x)^2/L_j,\qquad
+ L_j=\sqrt{(j+3)!\,b x^{j+2}},\qquad j\ge1 .
+\]
+Here and below $j(k)$ denotes the singleton--doubleton function above.
+These functions form a Riesz basis of the complement. Indeed first
+use the polynomial formula also for index zero. In normalized count
+coordinates this map from $\ell^2$ is the shift by three plus two
+bands with entries $O((j+1)^{-1/2})$. The compact perturbation
+preserves Fredholm index $-3$. Injectivity follows by factoring out
+$z(z-x)^2$ in the entire generating series (evaluation is continuous
+by Cauchy--Schwarz). The image therefore equals the indicated
+codimension-three space. The coefficient at zero of the replacement
+in this basis is $L_0G_0(0)>0$. Hence the Gram matrix $\Sigma$ is
+bounded and boundedly invertible, with $\Sigma-I$ compact.
+
+Let $W_0$ be the residual of $\1_{P=1}-x\1_{P=0}$ after removing
+constants and $P$. Direct evaluation gives
+\[
+ \|W_0\|^2=K,\quad \langle W_0,X_0\rangle=B_*=b(1-b),\quad
+ \|X_0\|^2=V=b[1-(1+x)b]/x,\quad
+ \langle W_0,h_j\rangle=c\1_{j=0}.
+\]
+Thus $\Sigma_{00}=\sigma_+^2$ and
+$1/(\Sigma^{-1})_{00}=\sigma_-^2=c^2/(K-B_*^2/V)$ by projection.
+For a centered Gaussian sequence $\xi$ of covariance $\Sigma$,
+put $S=(\Sigma^{-1}\xi)_0$ in mean square.
+
+Define the cone $\mathcal C$ of $(v,u)$, $u=(u_j)_{j\ge1}$, by
+\[
+ v\ge\int G_0\,d\tau,\qquad u_j=\int z^j/L_j\,d\tau
+ \quad (\tau\ge0\text{ on }[0,\infty)).
+\]
+Bounded $v$ slices are compact in product topology by taking weak
+limits of $G_0\tau$ on the one-point compactification, since each
+monomial divided by $G_0$ vanishes at infinity. For a positive
+measure $\Lambda$ on this cone write $f$ for the observation measure of
+$(y,a)=(v,u)+\xi$, and $Q^2$ for its first marginal density.
+Require $\int(1+v)^{-4}d\Lambda<\infty$, $Q/y\to1$ at $+\infty$,
+and $Q'-\1_{y>0}\in L^2$. Define $s=\E[-S\mid y,a]$ under this
+mixture, locally on bounded $y$ strips. For a bounded smooth $r$
+zero below zero and $1/y$ above one put
+\[
+ J(f)=\tfrac14\int(s-2r)^2df,\qquad
+ \mathcal B(f)=\int(r^2+r')df-J(f).
+\]
+Require finite $J$. The score identity follows on cylinder tests
+by Gaussian integration by parts. In particular
+$\E[s\mid y]=2Q'/Q$. Consequently
+\[
+ \mathcal B(f)=B(Q)-\tfrac14\int(s-2Q'/Q)^2df
+ =\lim_{T\to\infty}\left\{Q(T)^2/T-\tfrac14\int_{y<T}s^2df\right\}.
+ \tag{8}
+\]
+Indeed integrate the cross term on $y<T$ and use $Q(T)=T+o(\sqrt T)$.
+Finite projections give increasing $J$ by conditional expectation
+on strips followed by monotone convergence.
+
+\begin{theorem}\label{match}
+The sharp coefficient is
+\[
+ D=\max_{\Lambda}\mathcal B(f)
+   =\sup_{\Lambda\ {\rm elementary}}\mathcal B(f).
+ \tag{9}
+\]
+Elementary measures have finitely many labels $i$ with positive
+finite atomic or zero $\tau_i$ supported in $(0,\infty)\setminus\{x\}$,
+cost $l_i=\int G_0\,d\tau_i$, and
+$\Lambda=\sum_i g_i(v)^2dv\,\delta_{u_i}$.
+The smooth nonnegative $g_i$ vanish up to $l_i+\epsilon$ for some
+$\epsilon>0$, and equal $a_i v$ beyond a common finite point, with
+$\sum a_i^2=1$. In particular each evaluation in the supremum needs
+only a finite-dimensional Gaussian integral.
+\end{theorem}
+To specify the logic, let $L_*$ and $U_*$ denote the elementary
+and unrestricted suprema. We show
+\[
+ L_*\le\liminf D_n\le\limsup D_n\le\mathcal B(f_*)\le U_*\le L_* .
+\]
+Section 7 proves the first inequality independently, including
+a finite lower bound using the zero contamination label. The
+next subsection obtains $f_*$ from a subsequence realizing the
+upper limit. Section 6 proves the last inequality.
+
+For the last assertion whiten the noise and project onto the span
+of the whitened first vector and the finitely many whitened ancillary
+means. Their factorial denominators ensure square summability.
+All orthogonal coordinates are independent pure noise. This gives
+a variational value without a sample-size limit.
+
+\subsection{Upper bound and strictness}
+Lift the scaled priors of (3), multiplying by $4c^2$, using
+$\tau=\sqrt n(z-x)^2e^{-z}\mu_p$. The identity
+$(z-x)^2e^{-z}G_0(z)=b-\ell(z)$ gives the stated $v$.
+Compact slices give a subsequential limit $\Lambda$ with unchanged
+scaled marginal. Include $\sum_i h_j(N_i)/\sqrt n$ for finitely
+many $j\ge1$, where $N_i$ are sample counts. Their means are
+$u_j+O(e)$ by binomial expansion. The preceding conditional limit
+applies with covariance $\Sigma$ restricted to these coordinates.
+In the shift identity the extra coefficients tend to
+$b[h_j(1)-(\E h_j(P_z))'|_{z=x}]=0$, $P_z\sim{\rm Pois}(z)$.
+The same Taylor and resampling bounds apply with the largest count
+in the finite list replacing two. Compact cylinder perturbations
+have the same far error by the tails of $Y$.
+
+Thus (3) with $A=0$ allows arbitrary smooth compact perturbations
+in each finite projection, with mixing measure $df/(4c^2)$.
+Completing the square subtracts the squared distance to $cs$ in
+these units, by density on strips. Relative to scalar optimization
+this costs exactly the extra term in (8), first for the projected
+score and then in the limit. The scalar argument gives the slope
+and defect conditions. Since the lower bound is finite the extra
+cost is finite, hence $J<\infty$ by the scalar Hardy estimate.
+This proves $D^*\le\mathcal B(f)$.
+
+Already $a_1$ forces a strict loss. Indeed
+$\Sigma_{01}=-2bx^3/L_1\ne0$ and $0\le u_1\le C v$.
+Zero extra cost would imply that the smooth positive joint density
+of $(y,a_1)$ factors, by equality of its $y$ score with the marginal
+score. But writing $\rho=\Sigma_{01}/\Sigma_{00}$, regression gives
+\[
+ \E[a_1\mid y]=\rho y+
+ \frac{\int(u_1-\rho v)\phi_{\sigma_+}(y-v)d\Lambda}
+ {\int\phi_{\sigma_+}(y-v)d\Lambda}.
+\]
+For $y\le0$ the ratio is bounded by $(C+|\rho|)$ times the tilted
+mean of $v$, at most its finite value at zero by exponential tilting.
+This contradicts constancy. We use the one limit realizing the
+limsup, so no uniform positive gap estimate is needed.
+
+
+\section{Approximating the profile problem}
+We prove that every admissible value can be approached from below
+in (9). The ancillary means need not belong to $\ell^2$.
+
+\begin{lemma}[Extension of the tail]
+One may restrict to measures with bounded core and exact tail
+$t^2dt\,\nu(du)$ above a threshold $M$, where $\nu$ is a probability
+supported on the slice feasible at $M$.
+\end{lemma}
+\begin{proof}
+Let $\chi(v)=\psi(v/R)$ decrease from one to zero between $R$ and
+$2R$, with $\psi$ twice continuously differentiable, positive up to
+2 and proportional to $(2-t)^{12}$ near 2. Put $b_R=-\chi'$.
+Replace each unit mass at $(v,u)$ by
+\[
+ \chi(v)\delta_{(v,u)}+
+ b_R(v)\1_{t\ge v}(t/v)^2dt\,\delta_u .
+\]
+Increasing the first coordinate is feasible. The tail multiplier
+$\int b_R(v)v^{-2}d\Lambda$ tends to one. Indeed marginal unit masses
+are $O((1+v)^2)$ by Gaussian positivity and $Q(y)\sim y$.
+Convolving the test with the first noise changes its integral by
+$O(R^{-1})$ by its $O(R^{-4})$ Lipschitz bound on the enlarged
+annulus and Gaussian tails outside. Now integrate against $Q^2$.
+Divide the new measure by this multiplier at the end. Local integrals
+of $r^2+r'$ converge by Gaussian decay. It suffices to prove
+$\limsup J(f_R)\le J(f)$ before division.
+
+Work in any finite projection containing $y$, using density notation
+and writing $K$ for its Gaussian kernel, $N=y-v$ and $S=-K_y/K$
+for the projected precision coordinate. Constants are uniform since
+$N,S$ have uniformly bounded Gaussian variances. Write $f_R=C+L$
+for core and added density. Integration by parts in $t$ gives
+\[
+ (\partial_y-2r) f_R
+ = A+E,\quad
+ A=\int[\chi(v)(-S-2r(y))+b_R(v)]K\,d\Lambda ,
+\]
+where $E$ integrates $2(1/t-r(y))$ against the added kernel mixture.
+By Cauchy--Schwarz $\int E^2/L=O(1/R)$, since for $t\ge R$ the
+mean square difference is $O(t^{-4})$ and the added marginal
+is bounded by a constant times $t^2dt$. Use zero for null quotients.
+It remains to bound $\int A^2/C$.
+
+Here are details of the cancellation on $I=[R/2,3R]$. For
+$m=\int(1-NS)K\,d\Lambda$ we have
+\[
+ \int_{y\in I}m^2/f=O(R^{5/3}).
+\]
+Indeed $-m$ is the derivative of $f_y$ along $\Sigma e_0$ in the
+projection. Take a centered difference of step $h=R^{-1/3}$.
+The translated derivative kernel is
+$(-S\mp h)\exp(\mp hN-h^2\Sigma_{00}/2)K$.
+Indeed the kernel ratio has linear exponent $\mp hN$, so the
+derivative at zero of the translated derivative is $(NS-1)K$.
+The squared error divided by $f$ integrates to $O(h^4 R^3)$ by
+Taylor's theorem and conditional Jensen, using Gaussian polynomial
+moments with factor $e^{2|N|}$. Each translated $f_y$ has squared
+integral with denominator $f$ of order $O(R)$. To see this, where
+the translated density is at most $3f$ use
+$\int f_y^2/f=O(R)$ on the enlarged annulus by finite $J$ and the
+mass bound. Elsewhere the translated mass is bounded by three
+times its contribution from $|N|>R^{1/4}$, since on the complement
+the multiplier is at most two. This mass is smaller than every
+inverse power of $R$. The translated derivative squared divided by
+$f$ there is negligible by Cauchy--Schwarz using the fourth moment
+of the displayed kernel ratio against $f$, of order $O(R^3)$.
+This proves the estimate.
+
+On $I$ up to $2R-\sqrt R$ discard points where the conditional
+probability of $|N|>R^{1/4}$ exceeds $R^{-10}$. Their $f$ mass
+is smaller than every inverse power. Their contribution to $A^2/C$
+is negligible by Jensen with integrand
+$2\chi(S+2r)^2+2b_R^2/\chi$ against $K\,d\Lambda$, using
+$b_R^2/\chi=O(R^{-2})$ and fourth moments. Elsewhere
+$C\ge(1-o(1))\chi(y)f$ by the cutoff shape. Expand to obtain
+\[
+ A=\chi(y)(f_y-2rf)+b_R(y)m+\mathcal E .
+\]
+On $|N|\le R^{1/4}$ the remainder kernel multiplier is bounded by
+$C_1\sqrt{\chi(y)}R^{-2}(1+|N|^2)(1+|S|)$, since
+$|\chi''|\le C_1\sqrt{\chi(y)}/R^2$ on the segment and
+$r(y)=O(1/R)$. The excluded tails cost less than every inverse
+power even after division by $\chi(y)\gg R^{-6}$.
+Thus $\int\mathcal E^2/C=O(R^{-1})$, and the $m$ term costs
+$O(R^{-1/3})$. On the remaining right interval use the direct
+Jensen bound above, with $\chi(v)=O(R^{-6})$ and
+$b_R(v)^2/\chi(v)=O(R^{-7})$ for $|N|\le R^{1/4}$.
+Beyond $3R$ the core estimate is exponentially small.
+
+Below $R/2$, the terms from $v\ge R$ have exponentially small
+integrated Gaussian moments. Where their posterior probability
+exceeds $R^{-10}$ the direct Jensen bound again suffices, since
+the total mass below $R/2$ is $O(R^3)$. Elsewhere $C\ge
+(1-R^{-10})f$ and $A-(f_y-2rf)$ has exponentially small squared
+norm with denominator $f$. Combining the regions by the triangle
+inequality gives $\int A^2/C\le4J(f)+o(1)$ uniformly, hence the
+claim by projection. The exact tail gives the required scalar
+slope and defect immediately by convolution.
+\end{proof}
+
+
+\begin{lemma}[Realizing a list of differences]\label{polar}
+For finitely many cone points suppose $u_{ij}-u_{1j}$ grow at most
+polynomially in $j$. For $0<q<1$ the differences
+$(q^j(u_{ij}-u_{1j}))_{j\ge1}$ can be approximated simultaneously
+in $\ell^2$ by differences from finite positive atomic measures
+away from $0,x$, with costs at most $v_i+\epsilon$.
+\end{lemma}
+\begin{proof}
+Separate from the closed convex cone generated by finite atomic
+lists and nonnegative cost slack in the product of the cost space
+and the difference spaces. Every functional nonnegative on this
+cone has cost coefficients $d_i\ge0$ and functions
+\[
+ H_i(z)=\sum_{j\ge1}h_{ij} z^j/L_j,\qquad
+ h_i\in\ell^2,\quad \sum_i h_i=0,\qquad d_iG_0+H_i\ge0
+\]
+on the positive ray, including omitted points by continuity. Hence
+$|H_i|\le C G_0$ there. We justify the signed pairing
+\[
+ \int H_i(qz)\,d(\tau_i-\tau_1)
+ =\sum_{j\ge1} h_{ij}q^j(u_{ij}-u_{1j}).
+ \tag{10}
+\]
+This requires care since absolute moments of the two measures can
+be much larger than their differences.
+
+Write $\omega=\tau_i-\tau_1$, $m_j=\int z^j d\omega$.
+Then $|m_j|\le C(1+j)^C\sqrt{j!x^j}$, including $j=0$.
+The exponential transform agrees on $\Re w<1$ with the entire
+series $\sum m_j w^j/j!$ by exponential integrability and analytic
+continuation. For $0<2ax<1$,
+\[
+ \int z^j e^{-az^2}d\omega
+ =\sum_{k\ge0}(-a)^k m_{j+2k}/k!.
+\]
+Indeed integrate its $j$th transform derivative at $iT$ for
+$T\sim N(0,2a)$, using absolute convergence by the moment bound
+and the Gaussian moments (odd absolute moments by interpolation).
+After multiplying by $h_{ij}q^j/L_j$ the resulting double series
+converges absolutely for $|q|^2+2ax<1$. Up to polynomial factors
+its terms are bounded by
+$\binom{j+2k}{j}^{1/2}|q|^j(2ax)^k$ using
+$\sqrt{(2k)!}/k!\le2^k$.
+
+The series represents $\int H_i(qz)e^{-az^2}d\omega$ first for
+$|q|^2<2ax$ within this disk by absolute integration of the power
+series. It continues to represent it on the positive real radius.
+For detail, $|H_i(w)|\le C\exp(|w|^2/(2x))$ globally and
+$\le C e^w$ on the positive ray. In $0\le\arg w\le\pi/4$ apply
+the maximum principle to $H_i(w)\exp(-w+iBw^2)$ with $B>1/(2x)$.
+It is bounded on both rays and hence throughout, by first multiplying
+by $\exp(-\epsilon e^{-3\pi i/8}w^3)$ and sending $\epsilon$ to
+zero. Reflect for the lower sector. This bound gives a locally
+integrable majorant in a complex neighborhood of each positive
+real $q$ after Gaussian damping. Finally let $a\downarrow0$,
+using $G_0(qz)\le G_0(z)$ and the series majorant. This proves (10).
+Summing (10) removes the common measure, and
+$\sum_i[d_i v_i+\int H_i(qz)d\tau_i]\ge0$ by monotonicity of $G_0$.
+Separation proves the lemma.
+\end{proof}
+
+\begin{lemma}[Reduction to elementary measures]\label{side}
+For a measure as in the tail lemma, the elementary supremum is
+at least its value.
+\end{lemma}
+\begin{proof}
+We detail the information comparison. On $|y|\le T$ squared score
+functionals are continuous under total variation convergence of
+the observation and its signed derivative measure, provided fourth
+score moments there are uniformly bounded. Indeed maximize
+$\int[2p(s-2r)-p^2]df$ over $|p|\le A$ and then let $A$ increase,
+with error bounded by the fourth moment divided by $A^2$.
+Here the derivative always means translation in the observed first
+coordinate, with any side information held fixed. Fourth moments
+follow by conditional Jensen from Gaussian scores. Outside these
+strips $J$ tends uniformly to zero for bounded core mass and bounded
+threshold, with bounded tail multiplier, regardless of ancillary
+means. For positive large $y$ split the tail density with a smooth
+cutoff rising from zero to one on a fixed unit interval above the
+threshold, its squared derivative bounded by a constant times the
+cutoff. Absorb the remainder in the bounded core. For the smooth
+tail integrate by parts as in the tail lemma. The cutoff derivative
+cost has Gaussian decay, and the remaining squared difference
+integrates as $O(1/T)$ by splitting at $t=T/2$. On the negative
+side use direct Gaussian moments. These bounds hold also after
+averaging over observed side variables if the conditional kernel
+is fresh independent Gaussian noise given the latent point and side.
+
+Fix $0<q<1$ and let $L=\lambda\,{\rm diag}(1,q,q^2,\ldots)$
+where $0<\lambda<1$ can be chosen tending to one as $q\uparrow1$
+so that $\Sigma-L\Sigma L$ is strictly positive with bounded inverse.
+Indeed for the unscaled diagonal $D_q$ the difference is
+$I-D_q^2+o(1)$ in the sense of a norm-small remainder, by compactness
+of $\Sigma-I$ and strong convergence. Use the lower bound on
+$\Sigma$ and a little additional slack. Explicitly, with $\Sigma\ge mI$,
+take $1-\lambda^2>2\|(\Sigma-I)-D_q(\Sigma-I)D_q\|/m$ near one.
+
+Keep the old noisy coordinates $A=(a_j)_{j>N}$ as observed side
+information. In addition output the old observation multiplied by
+$L$ plus independent Gaussian noise of covariance $\Sigma-L\Sigma L$.
+Multiply the mixing measure by $\lambda^3$. The score of this joint
+output is the conditional expectation of the original score divided
+by $\lambda$, by testing the translation identity. On a fixed strip
+its $J$ is bounded above by the original full $J$ plus $o(1)$ as
+$q\uparrow1$, uniformly in $N$. Indeed apply conditional Jensen,
+writing the difference as $(s-2r(y))/\lambda$ plus
+$2r(y)/\lambda-2r(y')$ for new first coordinate $y'$.
+The latter tends to zero in squared integral on $|y'|\le T$ by
+$y'=\lambda y+\sqrt{1-\lambda^2}\,\sigma_+ Z$ for independent
+standard normal $Z$, boundedness of $r$, and Gaussian tails in $v$.
+
+For fixed $q$ we can replace the new output noise by fresh noise
+independent of the side given the point, at vanishing strip cost
+as $N\to\infty$. Indeed the cross covariance $L\Sigma P_{>N}$
+tends to zero in Hilbert--Schmidt norm since $L$ is Hilbert--Schmidt.
+After whitening the two marginal blocks the same holds. For
+clarity, in finite projections a whitened joint covariance $I+E$
+has relative entropy against independent blocks at most
+$C\|E\|_{\rm HS}^2$ by diagonalization for $\|E\|<1/2$. Thus total
+variation tends uniformly to zero by Pinsker's inequality. The
+translation scores of the two kernels differ in mean square by
+$O(\|E\|^2)$ under either law by the inverse covariance formula,
+with bounded fourth moments. Truncating the scores therefore gives
+convergence of derivative measures as well. The bounds pass to
+the sequence space by cylinder approximation. Integrate first
+on bounded $v$, discarding the rest on strips by Gaussian tails
+and Cauchy--Schwarz. The strip continuity argument applies. The
+fresh experiment has the uniform tail estimate above since the side
+depends only on $u$ and the new threshold is $\lambda M$.
+Taking $T$ large, $q$ near one, then $N$ large gives a joint value
+at least the original minus arbitrarily little. The compact linear
+term converges by first marginal scaling and Gaussian convolution.
+
+Disintegrate over the side, using the finite measure obtained by
+adding the core and the tail label law, retaining the indicator of
+which part was used. The conditional mixing measures have bounded
+core and tail multipliers integrating to one for the latter
+(the factor $\lambda^3$ exactly compensates the change $v'=\lambda v$
+in the quadratic tail). Both terms defining $\mathcal B$ integrate
+over the side. Zero tail multiplier gives nonpositive value by
+integration by parts, since then the value is minus one quarter
+of the score integral. For positive multiplier normalize by it.
+It suffices to bound each such normalized value almost surely.
+
+For almost every side, almost every original label satisfies
+$|u_j-A_j|\le j$ eventually, by Gaussian tails and Borel--Cantelli.
+Thus after scaling the ancillary vectors differ from the common
+sequence $(\lambda q^j A_j)_{j>N}$, padded with zeros, by $\ell^2$
+vectors. Subtract this common translation. Approximate the core
+and tail label laws by finite lists of actual points in this
+full-measure set, in the metric of first coordinate and translated
+$\ell^2$ distance. This is possible by separability, partitioning
+a compact set of arbitrarily large mass into sets of small diameter
+and assigning the remainder to a representative. Gaussian translations
+and derivative measures are continuous in this metric by whitening
+and the one-dimensional likelihood ratio along the translation.
+For the tail first truncate $v$ on each observation strip. The
+preceding strip and tail bounds prove convergence of values.
+
+For each finite list use Lemma~\ref{polar} on the original points
+(with tail cost bounded by $M$), multiplying the resulting measures
+by $\lambda$. Translation by a common sequence leaves the value
+unchanged. Increase core coordinates and the tail threshold slightly
+to allow strict cost margins. Smooth the core atoms with squared
+smooth bumps and turn on the linear tail smoothly just above the
+threshold, using separate labels as necessary. These changes converge
+by the same strip continuity and tail estimates. The resulting
+measures are elementary, proving the assertion.
+\end{proof}
+
+
+\section{Realization by fixed samples}
+Fix an elementary measure. Let $l_0$ be the nearest integer to
+$n/x$, $l=l_0+\lfloor h\sqrt n\rfloor$, with $h$ uniform on
+$[-H,H]$. For label $i$, at each atom $z$ of $\tau_i$ use
+\[
+ m_z=\operatorname{round}\left(\frac{\sqrt n\,\tau_i\{z\}}
+ {z(z-x)^2e^{-z}}\right)
+\]
+special cells of probability $z/n$. Write $B=1-\sum m_z z/n$,
+$L=l-\sum m_z$. Use $L$ ordinary cells of probability $(B-t)/L$
+and fresh mass $t=(v-l_i)/(d\sqrt n)$, $v\ge l_i$, each fresh
+draw receiving a new name. This is a limit of legitimate priors.
+At fixed $n$ divide the fresh mass over $D'$ cells, pad with zeros
+to a common alphabet and permute names uniformly. The probability
+of any fresh collision is at most $n^2/(2D')$ and the missing
+mass changes by at most $n/D'$ off collisions. Clipping and
+exchangeability give convergence of Bayes risks to the profile
+experiment as $D'\to\infty$. Order and names given the profile
+carry no additional information about the target.
+
+\subsection{Projection of the complete score}
+Write $N$ for the number of nonspecial draws, $J$ for fresh draws,
+$U$ for empty ordinary cells and $M_b=t+(B-t)U/L$. The complete
+score and multiplier are
+\[
+ S_v=\frac{J/t-(N-J)/(B-t)}{d\sqrt n},\qquad
+ A=d(B-t)M_b/B .
+\]
+Conditional on special counts and the remaining profile with $k_b$
+occupied names and $f_b$ singletons, the weights for $J=j$ are
+proportional to
+$\binom{f_b}{j}(L)_{k_b-j}t^j((B-t)/L)^{N-j}$ with falling factorial.
+Taking consecutive ratios gives
+$\E(f_b-J)=\E[J(B-t)U/(Lt)]$ conditionally. Thus $AS_v$
+projects to $(f_b-NM_b/B)/\sqrt n$ in conditional expectation.
+For the full profile $\mathcal Y$ this yields
+\[
+ \|\E[Z-AS_v\mid\mathcal Y]\|_2=O(e)
+ \tag{11}
+\]
+uniformly for fixed $H$ through $v\le 2\delta^{-1}\log^2 n$.
+Here are the error details. In $(N/B-n)M_b/\sqrt n$ replace
+$M_b$ by $b$ with $L^2$ cost $O(n^{-1/4}e(1+v))=O(e)$,
+by the binomial fourth moment of $N$, bounded differences for
+$U/L$ and its mean $(1-(B-t)/L)^n$. It remains to project the
+special-cell sum divided by $\sqrt n$ of
+\[
+ D_z(k)=\1_{k=1}-z\1_{k=0}-(b/B)(k-z).
+\]
+Each term has mean $O(n^{-1})$ and projected norm $O(n^{-1/2})$.
+Indeed change that cell's probability to the ordinary probability
+and renormalize all probabilities proportionally. Under this
+auxiliary law the cell and $L$ ordinary ones are exchangeable.
+The likelihood ratio is $C_n R^k$ with $R=zL/[n(B-t)]$ and
+$C_n,R$ bounded above and away from zero. On ignoring the identity
+of the changed cell the likelihood ratio averages over this block,
+and is bounded below by a positive constant by Jensen since the
+block average count is bounded. The corresponding numerator
+averages $C_nR^kD_z(k)$. Its auxiliary mean is $O(n^{-1})$ by
+change of measure and its variance is $O(n^{-1})$ by resampling
+one draw. Indeed only two terms change, with bounded squared
+increments in expectation conditional on the old and new draw,
+by bounded binomial exponential moments of the other counts.
+Dividing by the averaged likelihood and then projecting further
+proves the estimate. There are $O(\sqrt n)$ special cells.
+
+We have $\|A-c\|_2=O(e(1+v))$, $|\partial_v A|=O(e)$ at fixed
+complete data. Also $\E Z^2=K-ev+O(e^2(1+v^2))$ by the moment
+formula, since $b-\ell(0)=d$, the special contribution to $q$
+is $el_i+O(e^2)$ and the ordinary loss is quadratic at $x$.
+These estimates give the required version of (6).
+
+\subsection{Likelihood of the whole profile}
+We give details because convergence of selected statistics alone
+would give the wrong direction of comparison. On compact parameter
+sets the limiting experiment for bounded continuous targets of
+$(i,v,h)$ is Gaussian with the profile coordinates above and one
+additional independent noise coordinate of variance $V$ corresponding
+to $X_0$. Its mean is a bounded function of $(i,v)$ plus
+$[1-(1+x)b]h$. Independence here is conditional on the parameters.
+
+Let $k$ be the number of occupied names and set
+\[
+ X=(k-l_0(1-b))/\sqrt n,\qquad
+ W=(F_1-n(1-k/l_0))/\sqrt n .
+\]
+Under the base law of $l_0$ equal cells the limits are the Gaussian
+coordinates for $X_0,W_0$. More generally include any fixed finite
+list of count functions of at most exponential growth, centering
+their sums at the base Poisson expectations and dividing by $\sqrt n$.
+For functions nonzero at zero subtract the constant before summing.
+The conditional Fourier proof above applies since all rates are
+bounded, the ordinary cells give the same limiting covariance and
+the other cells contribute $o(n)$ variance. Fresh draws in the
+Poissonization form one independent Poisson total of mean $nt$
+contributing only singletons. The mean shifts follow by Taylor
+expansion of the Poisson means, with $O(n^{-1/2})$ error on compacts.
+Specifically for a function $f$ vanishing at zero, $m_f(z)=\E f(P_z)$,
+the unscaled centering difference is
+\[
+ Lm_f(n(B-t)/L)+\sum_z m_z m_f(z)+nt f(1)-l_0m_f(n/l_0).
+\]
+In particular $h_j$ give precisely $(v,u_i)$ in the limit
+($h_0(1)=d$), and the coefficient of $h$ for the occupied count
+is $1-(1+x)b$. The limiting means are continuous in the residual
+Hilbert norm for fixed parameters, since evaluation of these
+Poisson transforms, their derivatives and fixed cell values are
+continuous, and affine functions give zero shift after centering
+and removal of the zero value.
+
+First take $t=0$. On bounded $X$ the log likelihood for changing
+uniform support to $l$ is
+\[
+ \log[(l)_k/(l_0)_k]+n\log(l_0/l)
+ =h(x/b)X-\tfrac12 h^2(x/b)^2 V+o(1).
+\]
+Indeed the first two derivatives in $l$ of the varying log terms
+are $\log(l/(l-k))-n/l+O(n^{-1})$ and
+$1/l-1/(l-k)+n/l^2+O(n^{-2})$, with third derivative $O(n^{-2})$.
+Support exceptions have vanishing probability under both laws.
+
+Given $l$, put $z_b=nB/L$. On padding the profile with zeros
+to length $l$, let $w_{za}=(z/z_b)^{N_a}$ for cell $a$ and
+$\bar w_z=l^{-1}\sum_a w_{za}$. The likelihood relative to uniform
+support $l$ is exactly
+\[
+ (l z_b/n)^n\prod_z\bar w_z^{m_z}\,
+ \frac{\Pr_{\rm weighted}(\text{distinct})}
+ {\Pr_{\rm uniform}(\text{distinct})}.
+\]
+Here independent assignments of the special slots to cells have
+probabilities $w_{za}/(l\bar w_z)$ for each slot of type $z$.
+Conditioning uniform assignments on distinctness proves the formula.
+Under base and alternative, the averages of weights and pair
+products converge to the corresponding Poisson expectations at
+$x$ with ratios $z/x$, by the preceding limit or a variance bound.
+The maximum count is $O_{\Pr}(\log n/\log\log n)$ by binomial tails,
+so the largest assignment probability is $n^{-1+o(1)}$ with high
+probability. The mean number of colliding pairs therefore has a
+common deterministic limit under both profile laws, by summing
+the pair overlaps from the averages. The probability of distinctness
+converges in probability to the exponential of minus this limit.
+Indeed in each fixed factorial moment disjoint pairs give the
+power of the mean up to $o(1)$, while a pattern on $p$ slots with
+$r$ connected components costs at most
+$O(n^{p/2})n^{-(p-r)+o(1)}$, negligible if any component has
+three or more vertices. Inclusion--exclusion with fixed even and
+odd truncations then proves the assertion. The uniform denominator
+has the same argument with unit weights.
+
+Expanding $\sum m_z\log\bar w_z$ about the deterministic base
+averages leaves a deterministic constant plus a fixed linear
+combination of the centered statistics for $(z/x)^k-1$, up to
+$o_{\Pr}(1)$ under both laws. Explicitly the coefficient on the
+normalized sum tends to
+$\lim m_z\sqrt n/[l\exp(z-x)]$. Padding and the ratio change
+$z_b-x=O(e)$ affect only deterministic terms to this accuracy,
+by Taylor expansion with exponentially bounded first and second
+derivatives in a fixed neighborhood, and tightness of the centered
+first derivative sum. The quadratic log remainder is $O_{\Pr}(e)$.
+Thus the total log likelihood is a tight linear statistic plus a
+deterministic constant and vanishing error. The constant is bounded,
+since divergence to either infinity contradicts integration of the
+likelihood or its reciprocal on a set typical under the respective
+law. Tightness under the alternative gives uniform integrability
+of the likelihood under the base, by bounding its integral above
+$A$ by the alternative probability of log likelihood above $\log A$.
+Hence normalization pins every subsequential constant to minus half
+the limiting linear variance. This proves Gaussian exponential
+tilting for $t=0$.
+
+For $t>0$ the observed score is
+\[
+ \partial_v\log p_{i,v,h}(\mathcal Y)
+ = c^{-1}(W-\gamma_i(v,h))+o_{L^1}(1)
+\]
+with integrated error $o(1)$ from $l_i$ to any fixed upper endpoint.
+Indeed (11) and $\|S_v\|_2=O(n^{1/4}/\sqrt{v-l_i})$ give the
+integrable replacement error $O(e+n^{-1/4}/\sqrt{v-l_i})$.
+Here $\gamma_i$ is the limiting mean of $W$ from the count formula.
+To verify $W-Z=\gamma_i+o_{L^1}(1)$, write the exact difference as
+\[
+ \sqrt n\left[t+(B-t)(1-(k-k_s-J)/L)
+   +n^{-1}\sum_{\rm special} z\1_{N_a=0}-1+k/l_0\right],
+\]
+where $k_s$ counts occupied special cells. The coefficient of $k$
+inside brackets is $O(n^{-3/2})$. The variances of $J,k_s$ and the
+special sum are $O(\sqrt n)$ by resampling, since a special or
+fresh draw occurs with probability $O(e)$. Thus fluctuations vanish,
+and $\E Z=O(e)$ by binomial expansion. All estimates are uniform
+on compacts. On bounded $W$ multiply the profile probabilities by
+the exponential of minus the integrated affine score and integrate
+their derivatives. The multiplier is bounded there and the summed
+absolute error tends to zero. Continuity at $t=0$ holds for each
+profile, including zero initial probabilities. Tightness of $W$
+under both laws then gives the asserted tilt on expanding central
+sets.
+
+For precision about mixtures, for each parameter the likelihood
+is consequently approximable in base $L^1$ by the limiting exponential
+of a linear statistic truncated above at $A$, with error tending to
+zero as $A\to\infty$ after the sample limit. Singular mass vanishes.
+This follows from convergence in base probability to the indicated
+function of sample statistics and tightness under the alternative
+(or restriction to bounded $W$ in the last step). The Gaussian tilt
+has the claimed means by the joint count limits, and its linear
+statistic lies in the closed span of $X_0,h_j$ by completeness.
+Only finitely many statistics enter the tilts across the finite
+list. For fixed $A$ the clipped likelihoods are bounded continuous
+functions of them, so mixture Bayes losses converge by the posterior
+quadratic minimum formula. The integrated approximation error
+vanishes by dominated convergence, first taking the sample limsup
+at fixed $A$ with bound $1+A$, then using the Gaussian clipping
+loss bounded by one. In detail, for base density $L_n$ of the absolutely continuous
+part and clipped tilt $T_{n,A}$, the error is
+$\E L_n+\E T_{n,A}-2\E\min(L_n,T_{n,A})$. The first term tends
+to one by vanishing singular mass. Both bounded terms converge
+to the Gaussian clipped expectation, by the central likelihood
+approximation and tightness. This proves compact Bayes convergence.
+Finally average over $h$. The additional coordinate is a translated
+uniform interval convolved with a normal, with translation bounded
+on the compact $(i,v)$ set. Its distance in total variation from
+the untranslated law is $O(1/H)$ since $1-(1+x)b>0$. Letting
+$H\to\infty$ leaves exactly the Gaussian profile.
+
+
+\subsection{Closing the lower bound}
+Use the joint prior square roots
+\[
+ \sqrt{p_{n,i}(v)}=a_n\sqrt\delta\,u(\delta v)g_i(v)/v
+\]
+with the truncated ground state of (7). As there $a_n=1+O(e)$.
+For $F=c\,\partial_v\log p_{n,i}$, the calculation of (7) using
+(11) gives normalized Bayes risk
+\[
+ K-C(c)\delta^2-e\int_0^\infty(\sum_i g_i'^2-1)\,dv
+ +\E\Var(F\mid\mathcal Y)+o(e).
+\]
+Indeed integration by parts is componentwise, the projected error
+$O(e)$ pairs with $\|F\|_2=O(\delta)$, and beyond the common
+threshold the summed kinetic integrand is unchanged before
+normalization. On compacts the square roots divided by $\sqrt e$
+converge in $C^1$ to $g_i/(2c)$. Restrict the posterior squared loss
+first to compact subsets where $g_i>0$, so the limiting targets
+$2cg_i'/g_i$ are bounded. Compact Bayes convergence applies there,
+with the nuisance range sent to infinity after $n$. Exhaust the
+positive sets, using monotonicity of the quadratic minima and
+pointwise convergence of their three moments in the finite Gaussian
+span. Derivatives vanish at interior zeros of the nonnegative
+functions. Writing $K_i$ for the observation kernel of $(v,u_i)$
+in that span, the resulting lower bound on the variance divided
+by $e$ is the integral of
+\[
+ \inf_a\sum_i\int (g_i'(v)-a g_i(v))^2 K_i\,dv
+ =\sum_i\int g_i'(v)^2 K_i\,dv-\tfrac14 s^2 f .
+\]
+Use coordinates retaining $y$ (enlarge the span to include its
+noise vector), so integration by parts in $v$ gives the translation
+score used in (8). Integrating the first term to $y<T$ gives
+$T+\int_0^\infty(\sum g_i'^2-1)+o(1)$ by centering of the kernel.
+Since $Q(T)^2/T=T+o(1)$, the kinetic change cancels and (8) gives
+$\liminf D_n\ge\mathcal B(f)$. Together with the two approximation
+steps and the upper limit measure this proves (9), including attainment.
+Taking only $\tau=0$ reduces the profile to the independent residual
+of $y$ given ancillary noise, of standard deviation $\sigma_-$.
+The scalar recovery class, cut off in a vanishing interval at zero
+by the same compact approximation, gives $\sigma_-\beta$.
+
+
+\section{The lower endpoint is also strict}
+\begin{theorem}
+For unrestricted sampling $D>\sigma_-\beta$.
+\end{theorem}
+\begin{proof}
+Write $t=y-\alpha a$ for the Gaussian regression residual, where
+$\alpha=\Sigma_{0,+}\Sigma_{+,+}^{-1}$ and $+$ denotes indices
+at least one. The linear functional is defined in mean square on
+noise and ordinarily on square summable shifts. Its noise is
+independent of the ancillary noise and has variance $\sigma_-^2$.
+There exists a finite atomic label $u$ of cost $l$ with
+$k=-\alpha u>0$. Indeed the cell function for $t$ is
+\[
+ \frac{c}{K-B_*^2/V}\left(W_0-\frac{B_*}{V}X_0\right),
+\]
+by orthogonal projection onto the complement of the ancillary span
+inside the profile space and the normalization of the $h_0$
+coefficient. For an atom at $z$ the ratio of the shifted residual
+mean to the cost at $v=l$ is
+\[
+ \frac{c}{K-B_*^2/V}\,
+ \frac{(z-x+A)e^{-z}+b[(A-1)(z-x)-A]}
+ {z[b-\ell(z)]},\qquad A=B_*/V .
+\]
+To see this, the Poisson expectation of $W_0$ is
+$(z-x)(e^{-z}-b)$ and that of $X_0$ is $b-e^{-z}-b(z-x)$.
+Divide the expectation of the residual by that of $h_0$.
+Evaluation is continuous in the cell norm. The ratio tends to
+$c(A-1)/(K-B_*^2/V)>4$ (substitute $0.85260<x<0.85261$).
+For example the ratio at $z=2$ is between $1.429$ and $1.430$. We may therefore simply take $z=2$.
+
+Let $\mu$ attain the scalar value at noise $\sigma_-$, rescaled
+from (1), and $p=\phi_{\sigma_-}*\mu$, $P=\sqrt p$.
+At scalar center $w$ assign the point $(w,0)$ except that for
+$w\ge M>l+k$ assign $(w-k,u)$ with probability $\epsilon$.
+Both choices have residual center $w$. Put
+$p_M=\phi_{\sigma_-}*(\1_{[M,\infty)}\mu)$, $h=p_M/p$.
+Relative to $dt$ and the centered ancillary Gaussian law $\gamma$
+the joint observation density in residual coordinates is
+\[
+ p(t)[1+\epsilon h(t)(L(a)-1)],
+\]
+where $L$ is the likelihood ratio of translation by $u$.
+It has finite second moment by whitening. The $y$ score is the
+$t$ score at fixed $a$. Its excess squared norm over the marginal
+$t$ score, divided by four, is
+\[
+ I_\epsilon=\frac{\epsilon^2}{4}\int
+ \frac{p(t)h'(t)^2(L-1)^2}{1+\epsilon h(t)(L-1)}
+ \,dt\,d\gamma=O(\epsilon^2).
+\]
+Indeed $p h'^2$ is integrable. On the right use the Gaussian decay
+of $p-p_M$ and its derivative with $p(t)\sim t^2$. On the left
+use conditional Cauchy--Schwarz for the covariance of the label
+indicator and the scalar noise score, then Gaussian tail moments.
+
+The new $y$ marginal equals $p_+(y)$ plus
+$\epsilon[p_{M,+}(y+k)-p_{M,+}(y)]$, where the subscript $+$
+replaces $\sigma_-$ by $\sigma_+$. It has slope one in square
+root by Gaussian averaging. The new $J$ is finite since the
+original scalar defect gives $\int(p'/p-2r)^2p<\infty$,
+$I_\epsilon<\infty$, and
+$\int(r(y)-r(t))^2df<\infty$ by the Gaussian shifts
+$y-t$ of means zero or $-k$ and the $O(t^{-4})$ mean square
+bound on the right. Marginal projection and the Hardy argument
+after (3) give admissibility.
+
+We compute (8) keeping track of the change of truncation.
+We use averaged endpoints to avoid any pointwise derivative assumption.
+For an endpoint $T$ take the average over $R<T<2R$.
+For any fixed shift $s$,
+\[
+ \frac1R\int_R^{2R}\left|
+ \frac{p(T+s)-p(T)}{T}-2s\right|dT\longrightarrow0
+\]
+by $p'=2PP'$, $P(T)/T\to1$ and the squared defect on the tail.
+The estimates are uniform for bounded shifts, and dominated by
+a polynomial in $|s|$ for $R\ge1$ by Cauchy--Schwarz applied to
+$P'=\1_{t>0}+L^2$ and $P(t)\le C(1+|t|)$.
+The same holds for $p_M$ by the bounded omitted measure.
+Averaging the Gaussian translations therefore changes the first
+endpoint term in (8) from $p(T)/T$ by $2\epsilon k+o(1)$
+in this averaged sense.
+
+For the score integral divided by four, truncating at $t<T$
+instead of $y<T$ gives the scalar integral plus $I_\epsilon+o(1)$.
+The change back to $y<T$ contributes $\epsilon k+o(1)$.
+Indeed at fixed ancillary observation the signed interval is
+from $T$ to $T-\alpha a$. The scalar part of the integrand there
+is $P'(t)^2[1+\epsilon h(t)(L-1)]$ against $dt\,d\gamma$.
+On bounded translated intervals $P'^2$ tends to one in $L^1$
+and $h\to1$. Domination follows from
+$\int_I P'^2\le2|I|+2\|P'-\1_{t>0}\|_2^2$ and Gaussian first
+moments under both ancillary laws. The remaining square and cross
+term vanish on these intervals after integration by finiteness of
+$I_\epsilon$ and Cauchy--Schwarz. The signed length thus averages
+to $-\epsilon\alpha u=\epsilon k$.
+As (8) has a limit, averaging preserves it. We obtain
+\[
+ \mathcal B(f)=\sigma_-\beta+\epsilon k-I_\epsilon
+ >\sigma_-\beta
+\]
+for sufficiently small positive $\epsilon$. Theorem~\ref{match}
+transfers this gain to sampling.
+\end{proof}
+
+\section{Bounds and reproducibility for the boundary constant}
+For the upper bound normalize $Q(-t)$ by $Q(0)$. It lies below
+$e^{-t^2/4}$ for $t\ge0$ and equals one at zero. Let $T>0$
+satisfy $e^{T^2/4}=1+T^2/2$. Use the line from $(0,1)$ tangent
+to the Gaussian at $T$, followed by the Gaussian itself.
+This comparison function $w$ minimizes derivative energy under
+the upper obstacle. Indeed $w''=0$ on the line and $w''\ge0$
+on contact, so the cross term in the squared derivative difference
+has the right sign by integration by parts. Hence
+\[
+ B(Q)\le 2Q(0)-JQ(0)^2\le 1/J,\qquad
+ J=\frac{T^3}4e^{-T^2/2}+\frac14\int_T^\infty t^2 e^{-t^2/2}\,dt .
+\]
+Here $2.24181284<T<2.24181285$ and $1/J=3.5524687\ldots<3.55247$.
+For example evaluate the integral by subtracting the integral
+from zero to $T$ from $\sqrt{\pi/2}$, expanding the exponential
+through degree 40 in its argument with the next-term error.
+
+For the lower bound place masses at
+$0,1.90,3.57,4.91$ of weights $20.76,47.14,72.42,69.25$
+and on $u\ge R=5.35$ add density $(u+B)^2-1$, $B=3.36$.
+All these decimals are exact. Write $f=\phi*\mu$ and $F=f'^2/(4f)$.
+The continuous part contributes to $f,f'$ respectively
+\[
+ (y+B)^2\Phi(y-R)+(y+2B+R)\phi(y-R),\qquad
+ 2(y+B)\Phi(y-R)+(1+(R+B)^2)\phi(y-R).
+\]
+Thus $Q(y)=y+B+o(1)$ at positive infinity. By (2)
+\[
+ B(Q)=16+2B-\int_{-10}^{16}F
+ -\int_{-\infty}^{-10}F-\int_{16}^\infty(F-1).
+\]
+The last two integrals together have absolute value below $10^{-6}$.
+For the left tail use $4F\le\int (y-u)^2\phi(y-u)d\mu$.
+For the right subtract the convolution of the full polynomial,
+$(y+B)^2$. For $j=0,1$ the absolute derivative errors are bounded by
+\[
+ 220(y+1)^j\phi(y-R)+
+ \int_{y-R}^\infty (1+(y+B+t)^2)t^j\phi(t)\,dt .
+\]
+These estimates give the stated tolerance by the Gaussian tail
+recursion $\int_a^\infty t^k\phi(t)dt=a^{k-1}\phi(a)+
+(k-1)\int_a^\infty t^{k-2}\phi(t)dt$ and Mills' upper bound.
+
+The companion \texttt{check-beta.py} obtains an upper composite
+Simpson sum $<19.373339$ on $[-10,16]$ with step $1/512$.
+For the error, $|F^{(4)}|\le370\int(1+|y-u|^6)\phi(y-u)d\mu$.
+Indeed let $M$ be the conditional sixth moment of
+$\max(1,|y-u|)$ under the kernel weights. Then
+$|f^{(j)}|/f\le H_j M^{j/6}$ for $0\le j\le5$ with
+$H=(1,1,2,4,10,26)$ by Hermite coefficients. Differentiating
+$fF=f'^2/4$ successively gives multipliers
+$1/4,1.25,7,46.5,369.5$ for $fM^{(j+2)/6}$.
+The integrated kernel bound without 370 is at most $16\cdot7100$:
+the mass through 24 is below 7100 with more than one unit to
+spare, and the rest contributes below one by the same Gaussian
+tail recursion starting at 8. The panel Peano kernel for Simpson
+on $[-1,1]$ is bounded in magnitude by $1/72$ (apply the error
+to $(x-t)_+^3/6$). Thus the error is at most
+$370\cdot16\cdot7100/(72\cdot512^3)<0.00436$.
+Together these bounds give $B(Q)>3.34229$.
+
+The script uses integers scaled by $10^{150}$. Machin's formula
+with 130 terms per arctangent and integer square root gives the
+normalization with error below $10^{-145}$. The arguments of the
+exponential series lie in $[-128,0]$. The Taylor tail after 700
+terms is below $10^{-120}$ by the factorial test in the script.
+For $\Phi$ the integrated series divides term $j$ by $2j+1$
+before multiplication by the argument. Grid and decimal arguments
+are represented exactly, including their squared halves. Each
+term-rounding error of one integer unit propagates to all later
+terms with total amplification at most $e^{128}$ by the factorial
+recursion. The early stop at zero gives the same subsequent integer
+terms. These bounds, including the polynomial factors and four
+atoms, give errors less than $10^{-65}$ for $f,f'$, the padding
+used by the script. All summands are rounded outward.
+
+
+\paragraph{Disclosure.}
+This research draft and its proof audit were produced primarily with
+OpenAI ChatGPT. The numerical check applies to the scalar trial
+measure only. No external refereeing or priority determination is
+implied.
+\begin{thebibliography}{9}
+\bibitem{one} C. D. Long, \href{https://hexagonmath.org/2612.05534}
+{Sharp second-order minimax risk for missing-mass estimation},
+Hexagon 2612.05534 (2026).
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.6}{Section 9.6} and
+\href{https://dlmf.nist.gov/9.7}{Section 9.7}.
+\end{thebibliography}
+\end{document}

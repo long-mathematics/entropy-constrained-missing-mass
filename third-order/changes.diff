@@ -1,0 +1,75 @@
+--- paper-II.tex	2026-12-21 11:16:03.911400692 -0500
++++ paper-II-revised.tex	2026-12-21 11:33:31.539345290 -0500
+@@ -32,8 +32,9 @@
+ scalar upper endpoint. A perturbation preserving the efficient scalar marginal
+ strictly improves the lower endpoint.
+ \end{abstract}
+-\noindent\textit{Research draft.} The profile matching argument in
+-Sections 5--8 is new to this draft and awaits independent verification.
++\noindent\textit{Research draft.} This revision corrects the translated Gaussian kernel in
++Section 6. The accompanying audit gives sharper numerical bounds.
++The profile matching proof awaits external review.
+ \section{Results}
+ Write $\phi$ for the standard normal density, $\phi_h$ for its
+ rescaling to standard deviation $h$, and $I(f)=\int f'^2/f$.
+@@ -584,6 +585,16 @@
+ $\sum a_i^2=1$. In particular each evaluation in the supremum needs
+ only a finite-dimensional Gaussian integral.
+ \end{theorem}
++To specify the logic, let $L_*$ and $U_*$ denote the elementary
++and unrestricted suprema. We show
++\[
++ L_*\le\liminf D_n\le\limsup D_n\le\mathcal B(f_*)\le U_*\le L_* .
++\]
++Section 7 proves the first inequality independently, including
++a finite lower bound using the zero contamination label. The
++next subsection obtains $f_*$ from a subsequence realizing the
++upper limit. Section 6 proves the last inequality.
++
+ For the last assertion whiten the noise and project onto the span
+ of the whitened first vector and the finitely many whitened ancillary
+ means. Their factorial denominators ensure square summability.
+@@ -683,7 +694,9 @@
+ Indeed $-m$ is the derivative of $f_y$ along $\Sigma e_0$ in the
+ projection. Take a centered difference of step $h=R^{-1/3}$.
+ The translated derivative kernel is
+-$(-S\mp h)\exp(\pm hN-h^2\Sigma_{00}/2)K$.
++$(-S\mp h)\exp(\mp hN-h^2\Sigma_{00}/2)K$.
++Indeed the kernel ratio has linear exponent $\mp hN$, so the
++derivative at zero of the translated derivative is $(NS-1)K$.
+ The squared error divided by $f$ integrates to $O(h^4 R^3)$ by
+ Taylor's theorem and conditional Jensen, using Gaussian polynomial
+ moments with factor $e^{2|N|}$. Each translated $f_y$ has squared
+@@ -825,7 +838,8 @@
+ Indeed for the unscaled diagonal $D_q$ the difference is
+ $I-D_q^2+o(1)$ in the sense of a norm-small remainder, by compactness
+ of $\Sigma-I$ and strong convergence. Use the lower bound on
+-$\Sigma$ and a little additional slack.
++$\Sigma$ and a little additional slack. Explicitly, with $\Sigma\ge mI$,
++take $1-\lambda^2>2\|(\Sigma-I)-D_q(\Sigma-I)D_q\|/m$ near one.
+ 
+ Keep the old noisy coordinates $A=(a_j)_{j>N}$ as observed side
+ information. In addition output the old observation multiplied by
+@@ -1114,7 +1128,12 @@
+ quadratic minimum formula. The integrated approximation error
+ vanishes by dominated convergence, first taking the sample limsup
+ at fixed $A$ with bound $1+A$, then using the Gaussian clipping
+-loss bounded by one. This proves compact Bayes convergence.
++loss bounded by one. In detail, for base density $L_n$ of the absolutely continuous
++part and clipped tilt $T_{n,A}$, the error is
++$\E L_n+\E T_{n,A}-2\E\min(L_n,T_{n,A})$. The first term tends
++to one by vanishing singular mass. Both bounded terms converge
++to the Gaussian clipped expectation, by the central likelihood
++approximation and tightness. This proves compact Bayes convergence.
+ Finally average over $h$. The additional coordinate is a translated
+ uniform interval convolved with a normal, with translation bounded
+ on the compact $(i,v)$ set. Its distance in total variation from
+@@ -1194,7 +1213,7 @@
+ Divide the expectation of the residual by that of $h_0$.
+ Evaluation is continuous in the cell norm. The ratio tends to
+ $c(A-1)/(K-B_*^2/V)>4$ (substitute $0.85260<x<0.85261$).
+-For example the ratio at $z=2$ is between $1.429$ and $1.430$. Take a fixed sufficiently large finite $z$.
++For example the ratio at $z=2$ is between $1.429$ and $1.430$. We may therefore simply take $z=2$.
+ 
+ Let $\mu$ attain the scalar value at noise $\sigma_-$, rescaled
+ from (1), and $p=\phi_{\sigma_-}*\mu$, $P=\sqrt p$.
