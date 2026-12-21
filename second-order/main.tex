@@ -1,0 +1,621 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Sharp second-order minimax risk for missing-mass estimation},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Pois}{\operatorname{Pois}}
+\title{Sharp second-order minimax risk for\\missing-mass estimation}
+\author{Christopher D. Long}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given $n$ independent draws from an unknown discrete law, we estimate
+the probability that the next draw reveals a new symbol. We prove
+that the excess worst-case squared risk of the Good--Turing estimator
+over the minimax risk is asymptotic to $0.897437313468\ldots\,n^{-4/3}$.
+The constant is $|a_1|[4b^2(3b-1)^2]^{1/3}$, where $a_1$ is the
+largest negative zero of the Airy function and $2b e^{2b}=2$.
+A nonlinear correction using the numbers of singletons and doubletons
+attains the second-order bound. For the lower bound we hide a small
+diffuse component among equally probable symbols. An exact identity
+for its conditional score leads to the same Airy equation.
+After the first two terms the minimax risk has a positive remainder
+of order $n^{-3/2}$.
+\end{abstract}
+
+\section{Introduction}
+Let $p=(p_i)_{i\ge1}$ be a probability law on the positive integers.
+In $n$ independent observations let $N_i$ count occurrences of $i$
+and let $F_j=\#\{i:N_i=j\}$ for $j\ge1$. The missing mass
+\[
+ M=\sum_i p_i\ind_{\{N_i=0\}}
+\]
+is the conditional probability of a new symbol on the next draw.
+The Good--Turing estimate is $F_1/n$ \cite{Good}. Write
+\[
+ R_n=\inf_{\widehat M}\sup_p \E_p(\widehat M-M)^2,\qquad
+ G_n=\sup_p \E_p(F_1/n-M)^2,
+\]
+where the infimum runs over estimators based on the ordered sample.
+The support size is unrestricted and unknown. The target is the
+realized missing mass.
+
+Let $x$ be the positive solution of $xe^x=2$, and set
+\begin{equation}\label{constants}
+ b=e^{-x}=x/2,\quad K=b+b^2,\quad d=3b-1,\quad c=bd,\quad
+ C=|a_1|(4c^2)^{1/3},
+\end{equation}
+where $a_1$ is the rightmost zero of $\Ai$. In particular $d>0$,
+$K=0.608036786522\ldots$ and $C=0.897437313468\ldots$.
+
+\begin{theorem}\label{main}
+For the fixed sample experiment,
+\begin{equation}\label{result}
+ R_n=K n^{-1}-C n^{-4/3}+D_n n^{-3/2},\qquad
+ \frac{c}{\sqrt K}\le\liminf_{n\to\infty}D_n
+ \le\limsup_{n\to\infty}D_n<\infty .
+\end{equation}
+Moreover $G_n=K/n+O(n^{-2})$. Consequently
+$\lim_{n\to\infty} n^{4/3}(G_n-R_n)=C$.
+\end{theorem}
+
+The coefficient $C$ measures the improvement possible over
+Good--Turing in worst-case risk. A uniform law with about $n/x$
+symbols nearly maximizes the risk of Good--Turing. Under such a law
+the singleton and doubleton counts indicate how close the risk is
+to its maximum. The statistic we use is
+\begin{equation}\label{stat}
+ Y=\frac{nb-(1-2b)F_1-2F_2}{\sqrt n}.
+\end{equation}
+Section~\ref{upper} gives a correction $H_n$ for which
+$F_1/n+H_n(Y)/\sqrt n$ attains the first two terms of
+\eqref{result} with error $O(n^{-3/2})$. The theorem leaves open
+whether $D_n$ converges.
+
+\subsection{Prior work}
+Rajaraman, Thangaraj and Suresh \cite{RTS} bounded the minimax risk
+and the worst-case risk of Good--Turing. Acharya, Bao, Kang and
+Sun \cite{ABKS} identified the leading Good--Turing constant and
+showed that the class of uniform laws has a smaller minimax constant.
+Skorski \cite{Skorski} obtained a uniform expansion of the
+Good--Turing risk. Painsky \cite{Painsky} studied alternatives
+obtained by optimizing risk bounds. Yi and You
+\cite[Theorem~2.1]{YY} proved that $nR_n\to K$ over all discrete laws.
+The entropy-constrained analysis in \cite[Theorem~2]{Long} gives
+$G_n-R_n\le n^{-4/3+o(1)}$ in the unrestricted case. Theorem~\ref{main}
+determines the asymptotic equivalent of this difference.
+
+Eigenvalue problems have a long history in second-order minimax
+theory, including the work of Berkhin and Levit \cite{BL} on normal
+means. Sudijono, Dobriban and Tchetgen Tchetgen \cite{SDT} obtained
+an Airy correction of order $n^{-4/3}$ in randomized experiments.
+We use the same general idea of matching a differential inequality
+for the estimator with a prior based on the ground state. The
+missing-mass problem requires both a uniformly valid statistic for
+the loss in first-order risk and a family of laws whose observed
+score has the matching coefficient. We derive these two objects
+directly in the multinomial experiment.
+
+\subsection{Scales and proof outline}
+Use the notation
+\[
+ Z=\frac{F_1-nM}{\sqrt n},\qquad
+ e=n^{-1/2},\qquad \delta=n^{-1/6},\qquad e=\delta^3 .
+\]
+We work with risk multiplied by $n$. Up to a nonnegative square and
+an $O(n^{-1})$ error, the risk of $Z$ is $K-ev$, where
+$v\ge0$ and $\E Y=v+O(e)$. The leading cross term in the corrected
+risk is $2c\E H_n'(Y)$. Balancing $H_n^2$, $H_n'$ and $ev$ suggests
+$H_n(y)=\delta G(\delta y)$, where
+\[
+ G(s)^2+2cG'(s)=s-C.
+\]
+Writing $G=2cu'/u$ gives the Airy equation with a linear potential.
+The zero of $u$ at the origin makes this formal rule singular.
+The proof must retain uniform control within bounded distance of
+$v=0$. In the lower bound the same region makes a strictly positive
+contribution to the next remainder.
+
+\section{Two fixed-sample identities}\label{identities}
+Write $z_i=np_i$, let $\mu=\sum_i p_i\delta_{z_i}$ be the
+probability measure placing mass $p_i$ at $z_i$, and define
+\[
+ B=\int e^{-z}\dd\mu,\qquad
+ \ell(z)=(1-2b+z)e^{-z},\qquad q=b-\int\ell\,\dd\mu,
+ \qquad v=\sqrt n\,q .
+\]
+Since $\ell'(z)=(x-z)e^{-z}$, the maximum is $\ell(x)=b$.
+The ratio of $b-\ell(z)$ to $\min\{(z-x)^2,1\}$ has a positive
+lower bound by Taylor expansion at $x$ and separation away from $x$.
+
+\begin{lemma}\label{risk}
+Uniformly in $p$,
+\begin{equation}\label{mom}
+ \E Z^2=K-q-(B-b)^2+O(n^{-1}),\qquad \E Y=v+O(e).
+\end{equation}
+There are absolute positive constants $L,\gamma$ such that
+$\PP(|Y-v|>t)\le L\exp(-\gamma t^2)$ for $t\ge0$.
+\end{lemma}
+\begin{proof}
+We recall the risk calculation \cite{Skorski,Long}. Diagonal terms
+in $\E Z^2$ are
+$p_i[(1-p_i)^{n-1}+z_i(1-p_i)^n]$. For an ordered pair $i\ne j$,
+the two singleton events, the mixed events and joint absence give,
+with $w=p_i+p_j$,
+\[
+ p_i p_j(1-w)^{n-2}\{(n-1)-2n(1-w)+n(1-w)^2\}
+ =p_i p_j(1-w)^{n-2}(nw^2-1).
+\]
+Absolute summability follows from $\sum_i|\ind_{\{N_i=1\}}-
+z_i\ind_{\{N_i=0\}}|\le2n$. For fixed $j=0,1,2,3$ and large $n$,
+\begin{equation}\label{bin}
+ |(1-w)^{n-j}-e^{-nw}|
+ \le L n^{-1}(1+nw)^2 e^{-nw/2},\qquad 0\le w\le1 ,
+\end{equation}
+by expanding the logarithm up to $1/2$ and using exponential decay
+beyond. Also $nw^2(1-w)^{n-2}=O(n^{-1})$ and
+$\sum p_i^2 e^{-2z_i}=O(n^{-1})$. Summation gives
+$\int(1+z)e^{-z}\dd\mu-B^2+O(n^{-1})$, which completes the
+square as stated. Applying \eqref{bin} to $F_1,2F_2$ gives the
+second assertion. Replacing one draw changes $Y$ by at most
+$4/\sqrt n$. The bounded differences inequality \cite{McD} proves
+the tail bound.
+\end{proof}
+
+For the uniform law on $m$ symbols with $m$ the nearest integer to $n/x$,
+$q=O(n^{-2})$ and $B-b=O(n^{-1})$, proving the assertion about $G_n$.
+
+\begin{lemma}\label{shift}
+Let $j(1)=-(1-2b)$, $j(2)=-2$ and $j(k)=0$ otherwise. Put
+$\Delta j(k)=j(k+1)-j(k)$. For any twice continuously differentiable
+$H$ with $H,H',H''$ bounded by a fixed constant,
+\begin{align}
+ \E ZH(Y)&=\kappa\E H'(Y)+O(e),\label{stein}\\
+ \kappa&=B\left[j(1)-\int\E\Delta j(\Pois(z))\dd\mu(z)\right],
+ &|\kappa-c|&\le L(q+|B-b|).\label{kappa}
+\end{align}
+The error is uniform over the indicated class and all laws.
+\end{lemma}
+\begin{proof}
+Let $X$ be the counts of the first $n-1$ draws. Define
+$Y(X)=(nb+\sum_i j(X_i))/\sqrt n$, keeping $n$ fixed. Write
+$H_i=H(Y(X)+e\Delta j(X_i))$. Conditioning on the final draw for
+absence and using exchangeability for a singleton gives the exact
+identity
+\begin{equation}\label{remove}
+ \E ZH(Y)=\sqrt n\,\E\sum_i p_i\ind_{\{X_i=0\}}
+ \left[H_i-\sum_k p_k H_k+p_i H_i\right].
+\end{equation}
+The last term contributes $O(e)$ since
+$\sum_i p_i^2(1-p_i)^{n-1}=O(n^{-1})$.
+Taylor expansion of the difference yields
+\[
+ \E[U(j(1)-V)H'(Y(X))]+O(e),\qquad
+ U=\sum_i p_i\ind_{\{X_i=0\}},\quad V=\sum_i p_i\Delta j(X_i).
+\]
+The means of $U,V$ are $B$ and $\int\E\Delta j(\Pois(z))\dd\mu(z)$
+up to $O(n^{-1})$ by \eqref{bin}. Their variances are $O(n^{-1})$.
+Indeed for either weighted sum the replacement of one draw can
+affect only the two labels involved, each with at most two occurrences
+in the other $n-2$ draws. The resampling variance bound \cite{ES}
+gives an upper bound of
+\[
+ L n\sum_i p_i^3\PP\{\operatorname{Bin}(n-2,p_i)\le2\}
+ \le L' n\sum_i p_i^3(1+z_i)^2e^{-z_i/2}=O(n^{-1}).
+\]
+Thus we may replace $U,V$ by their means and restore the last
+draw in the derivative at total cost $O(e)$.
+
+Differentiating $\E j(\Pois(z))=-z\ell(z)$ gives
+$\E\Delta j(\Pois(z))=-\ell(z)-z\ell'(z)$.
+At $\mu=\delta_x$ the coefficient is $b[j(1)+b]=bd$.
+Subtract from this smooth bounded integrand a linear combination
+of $1$ and $e^{-z}$ matching its value and derivative at $x$.
+The residual is bounded in absolute value by a constant times
+$b-\ell(z)$. Integration proves \eqref{kappa}.
+\end{proof}
+
+
+\section{The corrected estimator}\label{upper}
+Let $u$ be the positive solution of
+\begin{equation}\label{airy}
+ -4c^2u''+su=Cu,\qquad u(0)=0,\qquad
+ \int_0^\infty u^2\dd s=1 .
+\end{equation}
+It is a positive multiple of $\Ai((s-C)/(4c^2)^{1/3})$.
+Set $G=2cu'/u$ on $(0,\infty)$. Direct differentiation gives
+\begin{equation}\label{riccati}
+ G^2+2cG'=s-C,\qquad G(s)\le2c/s.
+\end{equation}
+For the inequality, $su'-u$ decreases from zero up to $C$ and
+then increases to zero, by \eqref{airy}. The simple zero and
+$u''(0)=0$ give $G(s)=2c/s+O(s)$ with analytic regular part at zero.
+At infinity $G^{(j)}(s)=O(s^{1/2-j})$ for $j=0,1,2$ by the Airy
+expansions \cite[Sections 9.7 and 9.9]{DLMF}.
+Integration against $u$ and $u'$ respectively gives
+\begin{equation}\label{energy}
+ \int_0^\infty (su^2+4c^2u'^2)\dd s=C,\qquad
+ u'(0)^2=1/(4c^2).
+\end{equation}
+
+The next lemma gives a bounded replacement for the logarithmic
+derivative. The term involving $J$ allows for variation of the
+coefficient $\kappa$ in Lemma~\ref{shift}.
+
+\begin{lemma}\label{corr}
+For fixed $J\ge0$ there are functions $H=H_n$ with $H,H',H''$
+uniformly bounded such that, for $Y,v$ as above,
+\begin{equation}\label{bound}
+ \E[H^2+2cH'+J(H')^2](Y)\le ev-C\delta^2+O(e),
+ \qquad v\E|H'(Y)|=O(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a smooth function $\chi$ equal to one up to 1 and zero from
+2 onwards, with values in $[0,1]$ and $|\chi'|\le L\sqrt{1-\chi}$.
+One minus the square of a smooth step has these properties.
+Choose a large fixed $k$, then a sufficiently large fixed $A$.
+Put $z=y+A$, $s=\delta z$, $T=\delta^{-1/2}$. For $z\ge A/2$ use
+\begin{equation}\label{rule}
+ H(y)=H_0(y)+k/z^3,\qquad H_0(y)=\chi(s/T)\delta G(s).
+\end{equation}
+Use the same formula times a smooth factor rising from zero to one
+as $z/A$ ranges from $1/4$ to $1/2$, and set $H=0$ for $z\le A/4$.
+The bounds before \eqref{energy} show that the first two derivatives
+and the function itself are bounded uniformly, also for large $A$
+with fixed $k$.
+
+For $z\ge A/2$, \eqref{riccati} implies
+\[
+ H_0^2+2cH_0'\le ez-C\delta^2+O(\delta^2/T^2).
+\]
+Indeed on $T\le s\le 2T$, after division by $\delta^2$, the
+excess over $s-C$ is bounded above by
+\[
+ -(1-\chi)(s-C)+L\sqrt{1-\chi}/\sqrt T
+\]
+because $\chi^2-\chi\le0$. Its maximum is $O(T^{-2})$.
+Beyond $2T$ the assertion is immediate. Since $H_0\le2c/z$,
+adding $k/z^3$ changes the left side by at most
+$-2ck/z^4+k^2/z^6$. Furthermore
+\[
+ |H_0'|\le L\big(z^{-2}+\delta^2\ind_{\{s\le2T\}}\big).
+\]
+First choose $k$ so that $2ck$ exceeds the coefficient of $z^{-4}$
+from $2JH_0'^2$ by a fixed positive amount. Then enlarge $A$ to
+absorb $k^2/z^6$ and $18Jk^2/z^8$. For a fixed $\eta>0$ this gives
+\begin{equation}\label{slack}
+ H^2+2cH'+J(H')^2\le ez-C\delta^2-\eta z^{-4}+O(e)
+ \qquad(z\ge A/2).
+\end{equation}
+
+On $Y<-A/2$ the expected positive excess over $e(Y+A)-C\delta^2$
+is bounded by $L_1\exp(-\gamma_1(v+A/2)^2)$ using
+Lemma~\ref{risk}, including the first tail moment. The constants
+are independent of sufficiently large $A$. On $|Y-v|\le A/4$,
+an event of probability at least $1/2$, the negative term in
+\eqref{slack} saves at least $\eta/(v+2A)^4$ pointwise.
+Increasing $A$ once more covers the excluded tail for every $v\ge0$.
+Now $e\E(Y+A)=ev+O(e)$. Finally $|yH'(y)|$ is uniformly bounded
+since $\delta T\le1$, and $\E|Y-v|=O(1)$. This proves \eqref{bound}.
+\end{proof}
+
+Take the estimator
+\[
+ \widehat M=F_1/n+H_n(Y)/\sqrt n
+\]
+with the constants in Lemma~\ref{corr} fixed independently of $p,n$.
+It may be clipped to $[0,1]$. Before clipping its risk times $n$ is
+\begin{equation}\label{expand}
+ K-ev-(B-b)^2+\E[H_n^2+2cH_n'](Y)
+ +2(\kappa-c)\E H_n'(Y)+O(e)
+\end{equation}
+by Lemmas~\ref{risk} and \ref{shift}. The last cross term is bounded
+above by
+\[
+ 2L ev\E|H_n'(Y)|+(B-b)^2+L^2\E H_n'(Y)^2.
+\]
+Using Lemma~\ref{corr} with $J=L^2$ proves
+$nR_n\le K-C\delta^2+O(e)$.
+
+\section{A family with a hidden diffuse component}\label{lower}
+Let $m$ be the nearest integer to $n/x$. A draw lands in a uniform population of
+$m$ symbols with probability $1-t$. Otherwise it produces a fresh
+symbol. Write $J$ for the number of fresh draws, $U$ for the number
+of unobserved symbols in the uniform population, and $\mathcal Y$
+for the observed positive profile $(F_1,\ldots,F_n)$. In this
+experiment
+\[
+ M=t+(1-t)U/m .
+\]
+The observer does not know which singletons were fresh.
+
+To see why this gives lower bounds for the stated problem, divide
+$t$ equally among $L$ extra symbols and permute all $m+L$ labels
+uniformly. Conditional on the profile, label assignment and sample
+order are uniform and provide no further information about $M$.
+A collision among the extra symbols has probability at most
+$n^2/(2L)$. Otherwise the coupled profiles agree and the missing
+masses differ by at most $n/L$. For actions in $[0,1]$ the change
+in integrated squared loss is bounded by $n^2/(2L)+2n/L$, uniformly
+over profile rules. Let $L\to\infty$ for each fixed $n$. The same
+comparison applies to Good--Turing, so \eqref{mom} holds in the
+limit with $\mu=(1-t)\delta_{n(1-t)/m}+t\delta_0$.
+
+Parametrize this family by $v=d\sqrt n\,t$. Here $v$ is the
+linear approximation to the center in Section~\ref{identities}.
+Stationarity at $x$ and $b-\ell(0)=d$ give $q=dt+O(t^2+n^{-2})$
+and $B-b=O(t+n^{-1})$. It follows that
+\begin{equation}\label{family}
+ \E_v Z^2=K-ev+O(e^2(1+v^2)).
+\end{equation}
+
+\begin{lemma}\label{proj}
+For $0<t<1$, put
+\[
+ S_v=\frac{J-nt}{d\sqrt n\,t(1-t)},\qquad
+ A=d(1-t)[t+(1-t)U/m].
+\]
+Then $S_v$ is the likelihood score for $(\mathcal Y,J)$ in the
+parameter $v$, and
+\begin{equation}\label{project}
+ \E_v[Z\mid\mathcal Y]=\E_v[A S_v\mid\mathcal Y].
+\end{equation}
+Uniformly for $0<t\le1/2$,
+$\|A-c\|_4=O(e(1+v))$ and $|\partial_v A|=O(e)$ at fixed data.
+\end{lemma}
+\begin{proof}
+Fix a profile with $k$ observed symbols and $l$ singletons.
+Up to a factor depending only on the profile, the joint probabilities
+for $J=j$ are
+\[
+ w_j=\binom lj(m)_{k-j}\,t^j((1-t)/m)^{n-j},
+\]
+where $(m)_r$ denotes a falling factorial. Indeed one chooses the
+fresh singletons and injects the remaining blocks of the sample
+partition into the uniform population. Differentiation gives $S_v$.
+Since $U=m-k+J$, the relation
+\[
+ (l-j)w_j=(j+1)\frac{1-t}{mt}(m-k+j+1)w_{j+1}
+\]
+sums to
+$\E_v[l-J\mid\mathcal Y]=\E_v[J(1-t)U/(mt)\mid\mathcal Y]$.
+At the lower endpoint either $J=0$ or $U=0$, so no term is lost.
+Adding $J$ inside the conditional mean and subtracting $nM$
+proves \eqref{project} after division by $\sqrt n$.
+Finally $\E_v U/m=(1-(1-t)/m)^n=b+O(t+n^{-1})$ and
+$\|U/m-\E_v U/m\|_4=O(e)$ by bounded differences. Differentiating
+at fixed $U$ proves the last assertion.
+\end{proof}
+
+
+\section{The Bayes lower bound}
+Use the ground state $u$ of \eqref{airy}. Multiply it by a smooth
+cutoff equal to one up to $\log^2 n$ and zero from $\log^2 n+1$
+onwards, obtained by translating a fixed decreasing step.
+Renormalize in $L^2$ and call the result $u_n$. By exponential
+Airy decay the changes in \eqref{energy} and in any fixed polynomially
+weighted integrals of $u^2,u'^2$ are smaller than any inverse power
+of $n$. Use prior density
+\[
+ p_n(v)=\delta u_n(\delta v)^2,\qquad
+ F(v)=c\,p_n'(v)/p_n(v).
+\]
+For large $n$ the prior is supported in $0\le t\le1/2$. Ratios
+are only needed where $p_n>0$. In this section unindexed expectations
+include the prior.
+
+\begin{lemma}\label{bayes}
+The minimum integrated risk for the ideal experiment, multiplied
+by $n$, equals
+\begin{equation}\label{bayesid}
+ K-C\delta^2+\E\Var(F\mid\mathcal Y)+O(\delta^4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Multiply \eqref{project} by the profile likelihood and the prior
+density, and integrate. At fixed $(\mathcal Y,J)$ the score multiplies
+the joint likelihood into its derivative. Integration by parts
+has zero boundary terms and yields
+\[
+ \E[Z\mid\mathcal Y]=-\E[A p_n'/p_n+\partial_v A\mid\mathcal Y].
+\]
+This is the prior-score calculation underlying the van Trees method
+\cite{GL}. Lemma~\ref{proj} shows that replacing the right hand side
+by $-\E[F\mid\mathcal Y]$ costs $O(e)$ in $L^2$. Indeed
+\[
+ \E[(A-c)^2(p_n'/p_n)^2]
+ \le L e^2\int_0^\infty (1+v^2)\delta^3 u_n'(\delta v)^2\dd v
+ =O(e^2).
+\]
+Since $\|F\|_2=O(\delta)$ the resulting error in the squared norm
+is $O(\delta^4)$.
+
+By conditional least squares, the minimum normalized risk equals
+$\E Z^2-\|\E[Z\mid\mathcal Y]\|_2^2$. From \eqref{family},
+\[
+ \E Z^2=K-\delta^2\int s u_n(s)^2\dd s+O(\delta^4),
+ \qquad \E F^2=4c^2\delta^2\int u_n'(s)^2\dd s.
+\]
+Subtract the second expression from the first and restore
+$\E\Var(F\mid\mathcal Y)$. Equation~\eqref{energy} proves
+\eqref{bayesid}.
+\end{proof}
+
+Nonnegativity of the conditional variance already proves the sharp
+second-order lower bound. For the next order we must measure how
+well the profile can predict the prior score within a bounded
+distance of zero in the $v$ coordinate.
+
+\begin{lemma}\label{loss}
+With the preceding prior,
+\[
+ \liminf_{n\to\infty}e^{-1}\E\Var(F\mid\mathcal Y)\ge c/\sqrt K .
+\]
+\end{lemma}
+\begin{proof}
+Write $S_v^o=\E_v[S_v\mid\mathcal Y]$ for the observed likelihood
+score. On every compact subinterval of $(0,\infty)$,
+\begin{equation}\label{information}
+ \E_v[(S_v^o)^2]\le I+o(1),\qquad I=K/c^2,
+\end{equation}
+uniformly. In fact $J\sim\operatorname{Bin}(n,t)$, so
+$\|S_v\|_4=O(n^{1/4})$ there by the binomial fourth moment.
+By Lemma~\ref{proj}, $\|(A-c)S_v\|_2=O(n^{-1/4})$.
+Now use \eqref{project}, conditional contraction and \eqref{family}.
+The information in \eqref{information} concerns the profile alone.
+
+On the same compact intervals the simple zero and \eqref{energy}
+give uniformly
+\begin{equation}\label{local}
+ p_n(v)/e\longrightarrow v^2/(4c^2),\qquad
+ p_n'/p_n\longrightarrow 2/v,\qquad F'(v)\longrightarrow -2c/v^2.
+\end{equation}
+For smooth $h$ compactly supported inside $(0,\infty)$ define
+\[
+ Q=h'(v)+h(v)(p_n'/p_n+S_v^o).
+\]
+Integrating the derivative of $h$ times the joint density of the
+parameter and profile gives $\E[Q\mid\mathcal Y]=0$ and
+$\E[FQ]=-\E[F'h]$. These identities use only a finite set of
+profiles for each $n$. Hence
+\[
+ \E\Var(F\mid\mathcal Y)\ge
+ \frac{(\E F'h)^2}{\E Q^2}.
+\]
+The observed score has mean zero at fixed $v$, so the denominator
+integrates $(h'+hp_n'/p_n)^2+h^2\E_v[(S_v^o)^2]$ against $p_n$.
+Insert \eqref{information} and \eqref{local}, integrate the cross
+term $4vhh'$ by parts and obtain
+\begin{equation}\label{quotient}
+ \liminf e^{-1}\E\Var(F\mid\mathcal Y)\ge
+ \frac{(\int_0^\infty h\dd v)^2}
+ {\int_0^\infty[v^2h'^2+(2+Iv^2)h^2]\dd v}.
+\end{equation}
+
+For $I=1$ take
+\[
+ h_0(v)=\frac{1-(1+v)e^{-v}}{v^2}.
+\]
+It solves $-(v^2h_0')'+(2+v^2)h_0=1$ and integrates to one since
+$h_0=-[(1-e^{-v})/v]'$. Multiplication by $h_0$ and integration
+by parts give denominator one. To approximate it by admissible tests,
+cut off below $\epsilon$ and above $2R$, with transition intervals
+$[\epsilon,2\epsilon]$ and $[R,2R]$ and derivative bounds
+$O(1/\epsilon)$ and $O(1/R)$. The energy errors vanish since
+$h_0,h_0'$ are bounded near zero and are $O(v^{-2}),O(v^{-3})$
+at infinity. Rescaling to $h_0(\sqrt I\,v)$ gives quotient
+$1/\sqrt I$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The comparison in Section~\ref{lower} bounds $nR_n$ below by
+\eqref{bayesid}. Apply Lemma~\ref{loss} and use $\delta^4=o(e)$.
+The upper estimate follows from \eqref{expand} and \eqref{bound}.
+Finally Lemma~\ref{risk} and the rounded uniform law give the
+claimed expansion for $G_n$.
+\end{proof}
+
+\section{Discussion}
+The first-order maximum occurs near equal probabilities. In the lower
+experiment, adding diffuse mass $t$ reduces the normalized risk by
+$dt$ to first order. If a prior spreads $t$ over an interval of width
+$w$, its squared score in the normalized experiment costs order
+$1/(nw^2)$. Balancing these contributions explains the scale
+$w=n^{-1/3}$. The exact score identity determines the coefficient
+$b$ multiplying that cost before squaring, while the observable
+statistic in \eqref{stat} gives the product $bd$ independently.
+
+The bound in Lemma~\ref{loss} uses a fixed bulk size. Randomizing that
+size can conceal information about the diffuse mass. An exact third
+coefficient would require a matching analysis of the full profile and
+of perturbations away from equal bulk probabilities. Theorem~\ref{main}
+does not assume a power series for the risk.
+
+\section*{AI disclosure}
+OpenAI ChatGPT and Codex were used for proof discovery, manuscript
+preparation, literature searches, proof checks and verification code.
+The author is responsible for the paper. The proofs do not depend
+on the computational checks.
+
+\clearpage
+\begin{thebibliography}{13}\small\raggedright
+\bibitem{ABKS} J.~Acharya, Y.~Bao, Y.~Kang, and Z.~Sun,
+\emph{Improved bounds for minimax risk of estimating missing mass},
+2018 IEEE International Symposium on Information Theory, 326--330.
+\href{https://doi.org/10.1109/ISIT.2018.8437620}{doi:10.1109/ISIT.2018.8437620}.
+
+\bibitem{BL} P.~V.~Berkhin and B.~Ya.~Levit,
+\emph{Second-order asymptotically minimax estimates for the mean of a normal population},
+Problems of Information Transmission \textbf{16} (1980), no.~3, 212--229.
+\href{https://www.mathnet.ru/eng/ppi1451}{Math-Net.Ru: ppi1451}.
+
+\bibitem{GL} R.~D.~Gill and B.~Y.~Levit,
+\emph{Applications of the van Trees inequality: a Bayesian Cram\'er--Rao bound},
+Bernoulli \textbf{1} (1995), nos.~1--2, 59--79.
+\href{https://doi.org/10.2307/3318681}{doi:10.2307/3318681}.
+
+\bibitem{Good} I.~J.~Good,
+\emph{The population frequencies of species and the estimation of population parameters},
+Biometrika \textbf{40} (1953), nos.~3--4, 237--264.
+\href{https://doi.org/10.1093/biomet/40.3-4.237}{doi:10.1093/biomet/40.3-4.237}.
+
+\bibitem{Long} C.~D.~Long,
+\emph{Minimax estimation of the missing mass under an entropy constraint},
+\href{https://hexagonmath.org/2612.02316v1}{Hexagon 2612.02316v1} (2026).
+
+\bibitem{McD} C.~McDiarmid,
+\emph{On the method of bounded differences}, in Surveys in Combinatorics,
+1989, Cambridge University Press, 1989, 148--188.
+\href{https://doi.org/10.1017/CBO9781107359949.008}{doi:10.1017/CBO9781107359949.008}.
+
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\emph{Airy and related functions},
+\href{https://dlmf.nist.gov/9.7}{Section 9.7} and
+\href{https://dlmf.nist.gov/9.9}{Section 9.9}.
+
+\bibitem{Painsky} A.~Painsky,
+\emph{Generalized Good--Turing improves missing mass estimation},
+Journal of the American Statistical Association \textbf{118} (2023),
+no.~543, 1890--1899.
+\href{https://doi.org/10.1080/01621459.2021.2020658}{doi:10.1080/01621459.2021.2020658}.
+
+\bibitem{RTS} N.~Rajaraman, A.~Thangaraj, and A.~T.~Suresh,
+\emph{Minimax risk for missing mass estimation},
+2017 IEEE International Symposium on Information Theory, 3025--3029.
+\href{https://doi.org/10.1109/ISIT.2017.8007085}{doi:10.1109/ISIT.2017.8007085}.
+
+\bibitem{Skorski} M.~Skorski,
+\emph{Mean-squared accuracy of Good--Turing estimator},
+2021 IEEE International Symposium on Information Theory, 2846--2851.
+\href{https://doi.org/10.1109/ISIT45174.2021.9518169}{doi:10.1109/ISIT45174.2021.9518169}.
+
+\bibitem{ES} J.~M.~Steele,
+\emph{An Efron--Stein inequality for nonsymmetric statistics},
+Annals of Statistics \textbf{14} (1986), no.~2, 753--758.
+\href{https://doi.org/10.1214/aos/1176349952}{doi:10.1214/aos/1176349952}.
+
+\bibitem{SDT} T.~Sudijono, E.~Dobriban, and E.~Tchetgen Tchetgen,
+\emph{Sharp minimax theory for randomized experiments},
+\href{https://arxiv.org/abs/2608.13822}{arXiv:2608.13822} (2026).
+
+\bibitem{YY} J.~Yi and L.~You,
+\emph{Minimax missing-mass estimation beyond uniformity},
+\href{https://arxiv.org/abs/2612.09184v1}{arXiv:2612.09184v1} (2026).
+\end{thebibliography}
+\end{document}
