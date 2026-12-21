@@ -6,6 +6,10 @@ The [expected missing mass paper](https://hexagonmath.org/2611.00732v1) studies 
 
 The paper gives the limiting risk for growing entropy budgets, a fixed-budget expansion and a uniform bound on the excess worst-case risk of Good–Turing. [Source and reproducibility checks](minimax/README.md) are available. The Lean formalization below covers the expected-mass paper only.
 
+**[Sharp second-order minimax risk for missing-mass estimation](second-order/main.pdf)** · Submitted to [Hexagon 2612.05534](https://hexagonmath.org/2612.05534) on December 21, 2026.
+
+For unrestricted discrete laws the excess worst-case squared risk of Good–Turing is asymptotic to $0.897437313468\ldots\,n^{-4/3}$. A correction based on singletons and doubletons attains the second-order bound. The remaining minimax risk term is positive and of order $n^{-3/2}$. Its exact coefficient remains open. See the [source, audit and reproducibility checks](second-order/).
+
 ## Expected missing mass
 
 Original manuscript by Christopher D. Long.
@@ -32,6 +36,8 @@ $$
 Every optimizer is eventually one-heavy, with $m_t\sim ht$ equal light atoms of size $q_t\sim1/(t\log t)$. The two-size proof combines a three-coordinate entropy-curvature estimate with a finite coefficient comparison. Crossing theorems describe the winning intervals of the candidate distributions, and the classification gives exact extrema for singleton counts, discovery increments, and expected coverage.
 
 ## Repository contents
+
+- [second-order/](second-order/) — unrestricted minimax risk, Airy correction and verification code.
 
 - [minimax/](minimax/) — companion paper on estimation risk, source, and checks.
 

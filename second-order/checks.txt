@@ -1,0 +1,5 @@
+Conditional profile identities: 10722
+Uniform risk and covariance models: 156
+Risk and five removal tests per model: 56
+K, c, C, c/sqrt(K): 0.6080367865228819613931111892 0.1188993555411949014863887381 0.897437313468156029614881388 0.1524805932931451029150672737
+Airy zero and auxiliary differential equation checks passed.
