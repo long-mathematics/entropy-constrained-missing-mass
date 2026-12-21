@@ -8,7 +8,11 @@ The paper gives the limiting risk for growing entropy budgets, a fixed-budget ex
 
 **[Sharp second-order minimax risk for missing-mass estimation](second-order/main.pdf)** · Submitted to [Hexagon 2612.05534](https://hexagonmath.org/2612.05534) on December 21, 2026.
 
-For unrestricted discrete laws the excess worst-case squared risk of Good–Turing is asymptotic to $0.897437313468\ldots\,n^{-4/3}$. A correction based on singletons and doubletons attains the second-order bound. The remaining minimax risk term is positive and of order $n^{-3/2}$. Its exact coefficient remains open. See the [source, audit and reproducibility checks](second-order/).
+For unrestricted discrete laws the excess worst-case squared risk of Good–Turing is asymptotic to $0.897437313468\ldots\,n^{-4/3}$. A correction based on singletons and doubletons attains the second-order bound. The remaining minimax risk term is positive and of order $n^{-3/2}$. See the [source, audit and reproducibility checks](second-order/).
+
+**[Third-order minimax risk for missing mass and a Gaussian boundary problem](third-order/paper-II-revised.pdf)** · Research draft, December 21, 2026.
+
+Paper II proposes a proof that the normalized remainder $D_n$ converges and characterizes its limit $D$ through a Gaussian model for the occupancy counts. The [internal audit](third-order/paper-II-adversarial-audit.pdf) gives the sharper bounds $2.038677 < D < 2.11608$. External verification and a high-precision determination of $D$ remain open. See the [proof status and numerical checks](third-order/).
 
 ## Expected missing mass
 
@@ -36,6 +40,8 @@ $$
 Every optimizer is eventually one-heavy, with $m_t\sim ht$ equal light atoms of size $q_t\sim1/(t\log t)$. The two-size proof combines a three-coordinate entropy-curvature estimate with a finite coefficient comparison. Crossing theorems describe the winning intervals of the candidate distributions, and the classification gives exact extrema for singleton counts, discovery increments, and expected coverage.
 
 ## Repository contents
+
+- [third-order/](third-order/) — Paper II draft, proof audit, numerical bounds and fitted trials.
 
 - [second-order/](second-order/) — unrestricted minimax risk, Airy correction and verification code.
 

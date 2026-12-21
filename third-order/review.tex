@@ -1,0 +1,551 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,d}
+\newtheorem{proposition}{Proposition}
+\raggedbottom
+\title{Audit of the Gaussian profile argument\\and numerical bounds for missing mass}
+\author{Technical report for Christopher D. Long}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report checks Sections 5--8 of the 19-page December 21 draft of
+\emph{Third-order minimax risk for missing mass and a Gaussian boundary
+problem}. I find a sign misprint in the translated kernel and several
+steps that deserve expansion. After correction I find no unresolved
+gap in the convergence proof. A discrete Dirichlet comparison and a
+single contamination rate with eleven boundary atoms give
+\[
+ 2.038677<\liminf D_n\le\limsup D_n<2.11608,\qquad
+ \liminf D_n-\sigma_-\beta>0.02309 .
+\]
+The numerical arguments use the local upper and finite recovery
+bounds separately. They do not require the equality of the two
+profile problems. The estimates concern the global optimum only
+through inequalities. This is a fresh internal audit of the source
+and calculations, without external review.
+\end{abstract}
+
+\section{Which arguments depend on which claims}
+Use the notation of Paper II throughout. Write $U$ for the
+supremum over admissible cone measures and $L$ for the elementary
+supremum. The required implications are
+\[
+ L\ \le\ \liminf D_n\ \le\ \limsup D_n\ \le\
+ \mathcal B(f_*)\ \le\ U\ \le\ L .
+\]
+Here $f_*$ comes from a prior subsequence attaining the limsup.
+Section 7 establishes the first inequality without reference to
+$f_*$. The dust-only choice already gives the finite lower bound
+needed in Section 3. Section 5 gives the third inequality and
+$\mathcal B(f_*)<\sigma_+\beta$. Only the last inequality needs
+the full approximation machinery of Section 6. This order removes
+a potential circularity about finite $J$ and tightness. Sections
+1--4 are inputs to this review.
+
+\section{Projection and strict upper bound}
+The profile coordinates have a natural check independent of
+the likelihood calculation. Use the Poisson cell space (inner
+product divided by $x$), removal of $1,P$ and the occupied-cell
+indicator imposes $f(0)=0$ and a double zero of the exponential
+generating function at $x$. The leading normalized count coefficient
+of each polynomial basis vector is one. The next two are
+$-2\sqrt{x/(j+3)}$ and $x/\sqrt{(j+3)(j+2)}$.
+Thus the backward bands are compact, and the shift index gives
+surjectivity after injectivity. The replacement of the first
+polynomial has nonzero old first coefficient. This check also
+justifies using a bounded inverse on every finite compression
+with a uniform bound. In particular the block of indices $j\ge1$
+is precisely the subspace additionally satisfying $f(1)=0$.
+
+With $W_0(k)=\1_{k=1}-x\1_{k=0}-b(k-x)$ and
+$X_0(k)=\1_{k>0}-(1-b)-b(k-x)$, one has
+$\langle W_0,h\rangle=b h(1)$ for every profile vector.
+Consequently the efficient residual is the normalized projection
+of $W_0$ off $X_0$ in the draft. This recovers both noise variances.
+The actual mixing law has
+$d\tau=\sqrt n(z-x)^2 e^{-z}d\mu_p$ since
+$(z-x)^2G_0(z)=e^{z-x}-1-(z-x)$. No free negative slack is allowed.
+The compactification at infinity loses only cost. For $j\ge1$ the
+ratio $z^j/G_0(z)$ is bounded and tends to zero at infinity.
+
+The score on a finite cylinder is the conditional expectation of
+the infinite score. One must localize in $y$ before using this
+statement for infinite measures. First restrict to $|y|\le T$,
+use finite-measure conditional projection there, increase the
+number of coordinates and finally increase $T$. Completing the
+square against compact perturbations removes exactly one quarter
+of the excess score norm after the $4c^2$ rescaling. The one-sided
+limsup bound follows even if the perturbations are chosen after
+the subsequence. All test functions see the same weak limit.
+
+For the unnormalized fourth-count contrast $r$ one has
+$\E r(P_z)=z^2(z-x)^2e^{-z}$ and $r(1)=0$. Thus its removal
+coefficient vanishes, while the covariance with $h_0$ is
+$-2bx^3$ from count two alone. If the extra information were zero,
+smooth strict positivity forces factorization of the two-coordinate
+density. Its conditional second-coordinate mean has the form
+$\rho y+\E[u_1-\rho v\mid y]$, $\rho\ne0$. For $y\le0$ the
+remainder is bounded by a constant times the tilted mean of $v$
+at zero. This follows from the cone inequality and monotonicity
+under exponential tilting, with no assumption of finite total
+mass. Factorization is impossible. Pointwise strictness at $f_*$
+is sufficient. A claim of a uniform gap for every feasible prior
+would require another argument.
+
+\section{Tail extension, separation and noisy side information}
+\paragraph{A necessary correction.}
+Page references are avoided because the source is being revised.
+In the proof of the tail extension lemma, with $N=y-v$ and
+$S=-K_y/K$, translation of the argument by $\pm h\Sigma e_0$
+gives exactly
+\[
+ (-S\mp h)\exp(\mp hN-h^2\Sigma_{00}/2)K.
+\]
+The draft prints $\pm hN$ in the exponential. Differentiation
+with the corrected sign gives $(NS-1)K$, hence the stated $-m$.
+Taking the printed sign literally would leave a term of order
+$f$ and would invalidate the small-error estimate.
+
+\paragraph{Checks of the cutoff error.}
+In the annulus the translated derivative squared with denominator
+$f$ integrates to $O(R)$, since the translated density is at most
+$3f$ except on a set of superpolynomially small translated mass.
+On the exceptional set the unshifted mass is smaller still. This
+last observation is needed when applying the fourth-moment bound
+with respect to the unshifted measure. The two squared contributions
+to the centered difference are $O(Rh^{-2})$ and $O(R^3h^4)$,
+both $O(R^{5/3})$. Uniformity follows from bounded variances of
+$N$ and $S$, independently of dimension. Expanding
+$\chi(v)=\chi(y)+b_R(y)N+\cdots$ gives the numerator
+$b_R(y)(1-NS)$ after including the lower-limit term of the tail.
+The additional $-2r b_R N$ has the required second-order size.
+Division by the core on the good set costs $1/\chi(y)$ and
+$b_R^2/\chi=O(R^{-2})$, leaving $O(R^{-1/3})$.
+Near the endpoint, using a twelfth power gives the two direct
+bounds $O(R^{-6})$ and $O(R^{-7})$ before the $O(R^3)$ mass
+factor. The added tail term costs $O(R^{-1})$ by integration
+of $t^{-2}$. A uniform constant in place of $1-o(1)$ in the
+good-set denominator would be inadequate.
+
+\paragraph{Signed moment test.}
+The delicate issue in (10) is that the absolute moments need
+not obey the bound for signed differences. For the signed
+exponential transform, absolute integration on $\Re w<1$ follows
+from $G_0(z)\asymp e^z/z^2$ at infinity. Its Taylor series extends
+to the whole plane by the signed bound. Gaussian averaging of
+the derivative series is justified by $2ax<1$.
+Grouping terms of total degree $d=j+2k$, Cauchy--Schwarz bounds
+the absolute sum at degree $d$ by a polynomial in $d$ times
+$(|q|^2+2ax)^{d/2}$. For the continued integral the sector multiplier
+has modulus bounded by $\exp[-\epsilon |w|^3\cos(3\pi/8)]$
+on the outer arc. Thus the maximum principle gives growth at
+most $C\exp(\Re w+B|\Im(w^2)|)$ near the positive ray. This
+is enough in a neighborhood of each fixed real $q$ before
+removing damping. The final majorant uses $G_0(qz)\le G_0(z)$.
+The polar coefficients sum to zero because only differences are
+tested. This is essential for the common-measure cancellation.
+
+\paragraph{Side comparison.}
+Write $D_q=\operatorname{diag}(q^j)$ for $j\ge0$. If
+$\Sigma\ge mI$, then
+$\Sigma-\lambda^2D_q\Sigma D_q\ge
+[(1-\lambda^2)m-\lambda^2\epsilon_q]I$ with
+$\epsilon_q=\|(\Sigma-I)-D_q(\Sigma-I)D_q\|\to0$.
+Choose $1-\lambda^2$ larger than $2\epsilon_q/m$ near one.
+For fixed $q$, the whitened cross block tends to zero in
+Hilbert--Schmidt norm as $N\to\infty$. This is a comparison of
+joint laws including the side. Simply throwing away noisy high
+coordinates could lose information. In finite dimensions, if the
+covariance after whitening is $I+E$, the score difference in a
+bounded direction has squared expectation bounded by
+$C\|(I+E)^{-1}-I\|^2$. Together with the entropy bound this
+controls the signed derivative measures. Conditional Jensen
+bounds fourth moments before and after the replacement. For
+infinite coordinates apply these estimates to increasing cylinders.
+The strip limit precedes tail removal, with the uniform fresh-noise
+tail estimate controlling the latter.
+
+The finite disintegration measure consists of the core plus the
+tail label measure, with distinct flags. A zero tail multiplier
+contributes a nonpositive value. For the others division by the
+multiplier preserves the calculation by homogeneity. After conditioning,
+the original undamped label differences grow at most linearly
+almost surely by summable Gaussian tails. The damped translated
+points are therefore in a separable Hilbert space. Apply the polar
+lemma to the original finite list, then scale. Applying it to the
+translated points would incorrectly assume cone membership.
+
+
+\section{Transfer to the whole sample}
+\paragraph{Testing the score.}
+The complete score is singular at $t=0$. For $t>0$ direct
+multiplication gives
+$AS_v=M_b(J/t-N/B)/\sqrt n$.
+The consecutive-weight identity thus gives exactly the stated
+conditional projection. The residual count term after replacing
+$M_b$ by $b$ has sign $-(b/B)(k-z)$ because
+$N-nB=-\sum_{\rm special}(k-z)$. The replacement cost is
+$O(n^{-3/4}(1+v))$ and remains $O(n^{-1/2})$ over the truncated
+Airy range. For a distinguished cell, averaging the likelihood
+over its exchangeable block gives a denominator at least
+$C_n\min(1,R^{n/(L+1)})$. Its numerator has variance $O(n^{-1})$
+under the auxiliary law. For the squared norm under the original
+law only one denominator survives after change of measure. The
+argument permits constants depending on a fixed finite list.
+It would not be uniform for rates tending to infinity with $n$.
+
+\paragraph{Testing contiguity.}
+The conditional Fourier argument needs a bound for count functions
+of exponential growth. For a compact interval of cell rates every
+fixed exponential moment is bounded. The zero--one pair yields the
+same integrable Fourier envelope, and the total centered third
+moments divided by $n^{3/2}$ tend to zero. This also handles the
+derivative statistics. In the weighted assignment argument a
+connected group of $p$ slots costs $n^{-(p-1)+o(1)}$ conditionally,
+by the maximum assignment probability and summing one unconstrained
+slot. With order $\sqrt n$ slots, only disjoint pairs survive.
+In particular one cannot replace sampling without replacement by
+independent assignment without the order-one normalizer.
+
+For clarity, let $P_n$ be the uniform base law and $L_n$ the
+density on its support. Exceptional support has alternative mass
+$o(1)$ by concentration of the occupied count. On the central
+set at zero fresh mass,
+$\log L_n=d_n+T_n+o_{\Pr}(1)$ under both laws.
+The random part is tight under each. If $d_n\to+\infty$,
+the base integral of $L_n$ is impossible. If $d_n\to-\infty$,
+the alternative integral of the reciprocal is impossible.
+Bounded $d_n$ gives
+$\int_{\{L_n>A\}}L_n\,dP_n\le P_{\rm alt}(\log L_n>\log A)$,
+so normalization really does pass to the Gaussian limit.
+For positive fresh mass integrate the score on a fixed bounded
+$W$ set. The error $n^{-1/4}(v-l_i)^{-1/2}$ is integrable from
+the left endpoint. Finite profile probabilities, rather than their
+logs at zero, must be integrated. The multiplier is bounded on that
+set. It follows that the density there is the initial density times
+the integrated tilt up to vanishing base $L^1$ error. Tightness
+under the alternative removes the omitted tails.
+
+One useful expansion of the mixture step is the identity
+\[
+ \E_{P_n}|L_n-\min(e^{T_n+d},A)|
+ =\E_{P_n} L_n+\E_{P_n}\min(e^{T_n+d},A)
+ -2\E_{P_n}\min(L_n,e^{T_n+d},A).
+\]
+The last two terms use only bounded variables at fixed $A$.
+Their limits give the Gaussian clipping error, bounded by one
+after taking $n\to\infty$. This avoids assuming finite exponential
+moments of an exponential-of-count statistic. Compact priors can
+now be integrated by dominated convergence. Let $n$ increase,
+then the nuisance width, then the compact recovery sets. The score
+error $O(e)$ contributes only $O(e\delta)$ to the squared Bayes
+projection. No simultaneous diverging-width likelihood expansion
+is required.
+
+\section{Endpoint calculation in residual coordinates}
+Use residual noise as the unit, with $t=(y-\alpha a)/\sigma_-$.
+For one ancillary direction write $a$ also for its standardized
+scalar observation. If its mean is $A$, the signed shift is
+$k/\sigma_-=\lambda A$, with residual center $w=(v+k)/\sigma_-$.
+All other whitened ancillary coordinates have zero mean. The
+original $y/\sigma_-$ equals $t$ plus an ancillary Gaussian linear
+functional of mean $-\lambda A$. One must keep its independent
+noise component when moving a truncation boundary.
+
+Suppose the mixing law in $w$ consists of finitely many atoms and
+tails $p_i[(w+B_i)^2-1]\,dw$ on $w\ge R$ at ancillary means $A_i$,
+where $\sum p_i=1$. Use mixing mass multiplied by $\sigma_-^3$
+when returning to original units. Let $f(t,a)$ be the resulting
+density in unit coordinates before that multiplication, and write
+$E(t)=\int f_t^2/(4f)\,da$. Directly from (8),
+\[
+ \frac{\mathcal B}{\sigma_-}
+ =T+2\sum p_i B_i+\lambda\sum p_i A_i
+ -\int_{-\infty}^T E(t)\,dt+\int_T^\infty(1-E(t))\,dt .
+ \tag{A}
+\]
+Indeed the original marginal endpoint changes by
+$2\lambda\sum p_i A_i$ relative to residual truncation. The energy
+changes by $\lambda\sum p_i A_i$ since its limiting density at
+fixed ancillary observation is the tail label mixture. Gaussian
+first moments dominate the signed intervals by Cauchy--Schwarz
+applied to the component kernels, whose scalar energies are bounded
+on the right. The tail is admissible since the score differs from
+$2/t$ by $O(t^{-2})$ in each quadratic component, and Gaussian
+translation to $y$ gives finite defect. One can also recover these
+values directly with elementary measures. In each label multiply
+the tail square root by a smooth transition to the desired
+$\sqrt{p_i}v$ in original units on $[S,2S]$. The discrepancy in
+square roots is $O(1)$ and the derivative discrepancy is $O(1/S)$
+there. More explicitly the excess score before convolution is
+controlled by the integral of $(g'-g/v)^2=O(v^{-2})$ on the
+tail. Splitting with a smooth rising cutoff at a fixed large point
+and using conditional Jensen as in Section 6 gives uniform
+integrability of the observed defect outside growing strips.
+Smooth the finitely many atoms from the feasible side and use strip
+continuity. This uses finite shifts only.
+
+For Section 8's more general scalar optimizer the endpoint
+difference follows by averaging. For every fixed shift $s$,
+$p(T+s)-p(T)=\int_T^{T+s}2PP'$ and the averaged error after
+division by $T$ tends to zero by the $L^2$ defect. The omitted
+bounded part has Gaussian tails. The energy on the signed
+interval tends to its signed length because $P'^2-1$ tends to
+zero in $L^1$ on fixed moving intervals. The additional score
+is square integrable by $\int ph'^2<\infty$ and the second
+moment of the ancillary likelihood. Its cross term vanishes
+on those intervals by Cauchy--Schwarz. Thus the net gain is
+$\epsilon k-O(\epsilon^2)$, with positive sign. Choosing $z=2$
+already suffices. No assertion of pointwise convergence of $P'$
+is necessary. The next two sections give a separate quantitative
+check on this conclusion.
+
+
+\section{A stronger scalar upper certificate}
+\begin{proposition}
+The scalar optimum satisfies $\beta<3.34783$.
+\end{proposition}
+\begin{proof}
+Use the grid $t_i=-8+i/100$, $0\le i\le1700$, and put $q_i=Q(t_i)$.
+By (2), Cauchy--Schwarz on each grid interval and the nonnegative
+remaining squared defect,
+\[
+ B(Q)\le 2q_N-9-100\sum_{i=1}^N(q_i-q_{i-1})^2 .
+\]
+This function is concave in the squared entries by concavity of
+the geometric mean. At any positive test vector $p$, put
+$s_i=100(p_i-p_{i-1})$ for $1\le i\le N$, $s_0=0$, $s_{N+1}=1$,
+$H_i=(s_{i+1}-s_i)/p_i$. The tangent bound is
+\[
+ B(Q)\le p_N-9+\int_0^\infty V(w)d\mu(w),\qquad
+ V(w)=\sum_i H_i\phi(t_i-w).
+\]
+The intercept here is $p_N-9$, not the value of the grid functional.
+
+In \texttt{dual-cert.py}, $p_i^2=50\sum_{j=1}^8m_j\phi(t_i-x_j)$
+with the displayed decimal arrays in the code taken exactly.
+The checks give $p_N-9<3.347810$, $\sum|H_i|<44$, and
+$V<1.6\cdot10^{-9}$ throughout $[0,20]$. To verify the continuum
+test, expand to degree nine at each midpoint of intervals of length
+$0.1$. The Taylor coefficients of the translated Gaussian satisfy
+$(j+1)c_{j+1}=(t_i-w)c_j-c_{j-1}$. On the complex circle of radius
+two, $|V|\le44e^2/\sqrt{2\pi}$. The discarded series therefore
+costs less than $2\cdot10^{-14}$. Recursive interval Horner evaluation
+bounds the polynomial by $1.599\cdot10^{-9}$. The 60-digit arithmetic
+has ample slack. In detail the positive sums forming $p_i^2$
+use fewer than 100 operations per entry, with exponent magnitudes
+below 220 and correctly rounded exponentials. The entries are
+between $10^{-7}$ and 100. Thus the absolute errors in $H_i$
+are below $10^{-34}$ even allowing $10^{-52}$ absolute errors
+in $p_i$. At most $1701$ sums with recurrence amplification below
+$30^{10}$ keep the coefficient and interval errors below $10^{-14}$.
+All interval endpoints before rounding are generated by dyadic
+bisection of exact decimals. The script uses a midpoint polynomial
+test with slack, without reliance on a sampled maximum.
+
+For a maximizer the obstacle bound of Paper II and the old lower
+bound $3.34229$ give $Q(0)<4.5$ and
+$\int_0^\infty(Q'-1)^2<0.211$. Hence
+$Q(t)\le4.5+t+\sqrt{0.211t}$ for $t\ge0$. Integrating $Q^2$
+on $[-1,21]$ gives less than $7105$ and captures at least
+$0.68$ of the kernel of each $w\in[0,20]$. Therefore the mass
+there is less than $11000$. For integers $j\ge20$,
+$\mu[j,j+1]\le 5(5+j+\sqrt{0.211j})^2$ by evaluation at $j$.
+Multiply by $44\phi(j-9)$ and sum to bound the remainder by
+$10^{-18}$. Thus $\beta<3.347810+0.0000176+10^{-18}$.
+\end{proof}
+
+\section{Lower certificate with eleven atoms and three tails}
+Take $z=1/4$. The shift per special cell in the ancillary
+Cameron--Martin norm can be obtained without numerical inversion
+of an infinite Gram matrix. On counts at least two, project
+the Poisson likelihood ratio off $1,P$. With
+\[
+ M=\begin{pmatrix}1-b(1+x)&x(1-b)\\ x(1-b)&x^2+x-bx\end{pmatrix},
+ \quad d_z=\binom{1-(1+z)e^{-z}}{z(1-e^{-z})},
+\]
+the squared norm of the evaluation functional is
+\[
+ a_z^2=x\{e^{x-2z}(e^{z^2/x}-1-z^2/x)-d_z^\top M^{-1}d_z\}.
+\]
+The factor $x$ converts the Hilbert normalization. Write
+$l_z=z(b-\ell(z))$ and let $k_z$ equal the Poisson expectation
+of the residual cell function in Section 8 less $l_z$. The
+permitted means satisfy $w\ge g A$, where
+\[
+ g=(l_z+k_z)/(\sigma_-a_z)<7.1041,\quad
+ \lambda=k_z/(\sigma_-a_z)>0.31728922 .
+\]
+These inequalities also follow by bracketing $x$ within $10^{-38}$
+of the decimal in the source using monotonicity of $xe^x$ and
+the exponential series. The small determinant and the norm
+subtraction lose fewer than twelve decimal places.
+
+For reproducibility the columns are mass, residual center and
+standardized ancillary mean. All entries are exact decimals.
+\begin{center}\small
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+$m$&$w$&$A$&$m$&$w$&$A$\\\midrule
+20.34358&0&0&24.58853&1.97546&0\\
+22.56022&1.82310&.25661&45.67466&3.59581&.02463\\
+30.82170&3.63090&.35864&68.39506&5.14353&.04636\\
+37.69298&5.22781&.40030&79.61828&6.56239&.04752\\
+44.15785&6.58588&.41030&60.41967&7.66485&.05373\\
+35.97328&7.63140&.41824&&&\\\bottomrule
+\end{tabular}
+\end{center}
+Above $R=8$ use the three tails in (A) with
+\[
+ (p_i,B_i,A_i)=(.442036,5.01483,.04374),\
+ (.541584,1.87913,.39345),\
+ (.016380,-1.27482,.86530).
+\]
+The densities are positive and all the cost inequalities hold.
+The code \texttt{trial-cert.py} gives, at $T=20$,
+\[
+ \int_{-12}^{20}E(t)dt\simeq23.23248713246,\qquad
+ \int_{20}^{\infty}(1-E(t))dt\simeq0.11332506429.
+\]
+The following error budget justifies using $10^{-7}$ total
+downward slack in (A), in addition to rounding down the gain
+and the noise.
+
+\paragraph{Right tail.}
+Let $J_j(a)=\sum p_i B_i^j\phi(a-A_i)$. For full polynomial
+convolution the joint density is $J_0t^2+2J_1t+J_2$.
+The energy deficit from $J_0$ is exactly
+\[
+ (J_0J_2-J_1^2)/(J_0t^2+2J_1t+J_2).
+\]
+Expand the denominator around $t+3$ with relative perturbation
+$2q/(t+3)+r/(t+3)^2$, where $q=J_1/J_0-3$ and
+$r=J_2/J_0-6J_1/J_0+9$. Its magnitude is below $0.41$.
+The 32-term geometric sum underestimates the reciprocal for
+real arguments. Integrate each inverse power exactly. In the
+script $32$ terms are used for the tail and the quadrature moment
+test only needs degrees zero through nineteen.
+
+Replacing the actual right tail by this polynomial costs less
+than $10^{-18}$ in the required upper bound on energy. For detail,
+split off the atoms by convexity of Fisher energy, bounding their
+cost by $\sum m\int_{20-w}^\infty u^2\phi(u)du/4$.
+The omitted polynomial in each component changes the density and
+first derivative by at most
+$\int_{t-8}^\infty [1+(t+6+u)^2](1+u)\phi(u)du$ times the
+ancillary weight. For $t\ge20$ the polynomial density divided by
+$J_0$ is at least $(t-2)^2$, and the absolute derivative at most
+$2(t+6)$. Substituting into the energy quotient and integrating
+gives the stated bound by Gaussian moment recursion. On the left
+of $-12$ use conditional Jensen with $(t-w)^2/4$ for atoms and
+tails, again below $10^{-18}$.
+
+\paragraph{Ancillary quadrature.}
+The infinite trapezoidal rule of spacing $0.4$ is truncated at
+$\pm14$. In the strip $|\Im a|\le2.5$ all component phases after
+a common rotation lie within $2.5(0.866)/2$ of zero. The density
+denominator thus has modulus at least
+$0.46\exp((\Im a)^2/2)$ times the real density. Cauchy--Schwarz
+bounds the absolute complex energy by $e^{3.125}/0.46$ times
+the real complete-data energy. The two horizontal boundary
+integrals, summed and integrated in $t$ on $[-12,20]$, are below
+$10^7$. For example integrate the complete score first in $t$
+for $w\le40$ and use Gaussian tails beyond. The same bound holds
+for the integrated right deficit using
+$J_0J_2-J_1^2=\sum_{i<j}p_ip_j\phi_i\phi_j(B_i-B_j)^2$
+and the polynomial denominator bound. Contour shifting of the
+Fourier coefficients and summing the geometric series bounds each
+trapezoidal error by $10^7/(e^{2\pi(2.5)/0.4}-1)<10^{-10}$.
+The omitted lattice tails are below $10^{-25}$ by the real
+complete-score bound and Gaussian decay. This argument applies
+to the exact deficit before the one-sided geometric replacement.
+
+\paragraph{Residual quadrature.}
+Use ten-point Gauss--Legendre on each interval of length $0.1$.
+Let $H_0=H_1=1$, $H_{j+1}=H_j+jH_{j-1}$, and set
+\[
+ C_j=\tfrac14\sum_{i=0}^j\binom ji H_{i+1}H_{j-i+1}
+ +\sum_{i=1}^j\binom ji H_i C_{j-i}.
+\]
+Conditional Jensen and differentiation of $f(f_t^2/(4f))=f_t^2/4$
+bound the twentieth derivative by $C_{20}$ times the convolution
+with $(1+|t-w|^{22})\phi(t-w)$, where $C_{20}<6.52\cdot10^{23}$.
+The ancillary lattice sum of this convolution is bounded by
+$10^6\cdot21!!$ uniformly. Indeed each ancillary lattice mass is
+below two, the atoms have total mass below 700 and
+$\sup_u |u|^{22}\phi(u)<21!!$. For the tails use
+$(26+|u|)^2\le1352+2u^2$ and integrate Gaussian moments.
+The total error is at most
+\[
+ 32(0.1)^{20}\frac{(10!)^4}{21(20!)^3}C_{20}10^6\,21!!
+ <2\cdot10^{-9}.
+\]
+The decimal script uses 240 digits, computes the Legendre roots by
+Newton iteration and tests all moments through degree nineteen.
+For a direct rounding check, the ten final roots have residual
+below $10^{-200}$ and derivative magnitude above one. The
+normalization uses alternating arctangent series. The integrated
+exponential series for $\Phi$ uses 1000 terms with argument at
+most 200 in magnitude. The discarded remainder is bounded by
+$20\cdot200^{1000}/1000!$, and cumulative rounding before
+cancellation by $10^{-230}e^{200}$ times a polynomial factor
+below $10^8$. Thus absolute errors in the component sums are below
+$10^{-125}$. The grid density exceeds $10^{-90}$, and the real
+score has magnitude below 100 by the atom and truncated-normal
+formulas (the tail polynomial is positive on $[8,\infty)$).
+The quotient error is then below $10^{-110}$. All these slacks
+are well within the reserved allowance. This is an analytic error
+budget with high-precision arithmetic, not a formal proof assistant
+certificate.
+
+Consequently (A) exceeds $2.038677$ in original units. Combining
+with the bounds $\sigma_+\beta<2.11608$ and
+$\sigma_-\beta<2.015578$ proves the
+claims. This gives a second proof of the strict lower endpoint
+using only finite recovery and the scalar comparison.
+
+\section{What the computations do and do not resolve}
+The numerical search optimizes masses, locations, ancillary
+means and tail parameters on one ray. The following values are
+reevaluations at fixed fitted parameters. They use successively
+finer trapezoidal grids in residual coordinates and Gaussian
+quadrature in the ancillary coordinate. Each value already
+includes the infinite polynomial tail correction.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$z$&$R$&$h=1/8$&$h=1/16$&$h=1/32$\\\midrule
+.25&8&2.038678047&2.038678369&2.038678449\\
+.30&8&2.038710934&2.038711231&2.038711305\\
+.30&10&2.038656497&2.038656759&2.038656825\\
+.30&12&2.038840572&2.038840767&2.038840816\\
+.35&12&2.038795847&2.038796023&2.038796067\\\bottomrule
+\end{tabular}
+\end{center}
+The fits at different $R$ are not nested. The optimizer may
+stop short of even the restricted optimum. In particular, a
+small quadrature change does not bound the error from allowing
+only one rate, a finite collection of atoms and three tail
+labels. The last digits of the largest trial value describe that
+trial alone. A high-precision determination of the unrestricted
+constant still requires a matching upper certificate that retains
+ancillary information.
+
+\paragraph{Publication recommendation.}
+Correct the kernel sign, state the dependency chain explicitly,
+and include the likelihood clipping calculation and bounds for
+conditional disintegration. Keep the numerical claims separate
+from the structural theorem. The current review was conducted
+by OpenAI ChatGPT using the saved source and separate derivations.
+It does not establish publication priority or replace an external
+referee.
+\end{document}
